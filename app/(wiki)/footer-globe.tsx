@@ -43,7 +43,7 @@ export function FooterGlobe() {
   return (
     <div className="foot-globe" ref={box}>
       {data ? (
-        <Globe view="band" start={data.start} zoom={data.zoom} land={data.land} lakes={data.lakes} borders={data.borders} places={data.places} journeys={data.journeys} />
+        <Globe view="band" settle start={data.start} zoom={data.zoom} land={data.land} lakes={data.lakes} borders={data.borders} places={data.places} journeys={data.journeys} />
       ) : null}
     </div>
   )

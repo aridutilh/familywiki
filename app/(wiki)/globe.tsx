@@ -38,7 +38,8 @@ const unit = (a: V3): V3 => {
   return [a[0] / n, a[1] / n, a[2] / n]
 }
 
-type Cam = { C: V3; fwd: V3; right: V3; up: V3; f: number; cx: number; cy: number; hc: V3; hr: number; e1: V3; e2: V3; rpx: number }
+type Box = [number, number, number, number]
+type Cam = { C: V3; fwd: V3; right: V3; up: V3; f: number; cx: number; cy: number; hc: V3; hr: number; e1: V3; e2: V3; rpx: number; box: Box }
 function camera(g: View): Cam {
   const C: V3 = [0, -g.dist * Math.sin(g.tilt * RAD), g.dist * Math.cos(g.tilt * RAD)]
   const fwd = unit(sub(g.look, C))
@@ -52,7 +53,71 @@ function camera(g: View): Cam {
   const e2 = cross(Ch, e1)
   // Roughly how many drawing units a radian of turn moves the middle of the view: for dragging.
   const rpx = g.f / (g.dist - 1)
-  return { C, fwd, right, up, f: g.f, cx: g.cx, cy: g.cy, hc, hr, e1, e2, rpx }
+  // Shapes are cut to this box, a view's width beyond each edge: zoomed in, the land runs tens of thousands of
+  // units off screen, and drawing all of it is what made the browser flash half-painted frames.
+  const pad = Math.max(g.w, g.h)
+  const box: Box = [-pad, -pad, g.w + pad, g.h + pad]
+  return { C, fwd, right, up, f: g.f, cx: g.cx, cy: g.cy, hc, hr, e1, e2, rpx, box }
+}
+
+/** A polygon on screen cut to the box (Sutherland-Hodgman). */
+function clipPoly(pts: [number, number][], [x0, y0, x1, y1]: Box): [number, number][] {
+  if (pts.every(([x, y]) => x >= x0 && x <= x1 && y >= y0 && y <= y1)) return pts
+  const edges: [(p: [number, number]) => boolean, (a: [number, number], b: [number, number]) => [number, number]][] = [
+    [(p) => p[0] >= x0, (a, b) => [x0, a[1] + ((x0 - a[0]) / (b[0] - a[0])) * (b[1] - a[1])]],
+    [(p) => p[0] <= x1, (a, b) => [x1, a[1] + ((x1 - a[0]) / (b[0] - a[0])) * (b[1] - a[1])]],
+    [(p) => p[1] >= y0, (a, b) => [a[0] + ((y0 - a[1]) / (b[1] - a[1])) * (b[0] - a[0]), y0]],
+    [(p) => p[1] <= y1, (a, b) => [a[0] + ((y1 - a[1]) / (b[1] - a[1])) * (b[0] - a[0]), y1]],
+  ]
+  let out = pts
+  for (const [inside, at] of edges) {
+    if (!out.length) break
+    const next: [number, number][] = []
+    for (let i = 0; i < out.length; i++) {
+      const a = out[(i + out.length - 1) % out.length]
+      const b = out[i]
+      if (inside(b)) {
+        if (!inside(a)) next.push(at(a, b))
+        next.push(b)
+      } else if (inside(a)) next.push(at(a, b))
+    }
+    out = next
+  }
+  return out
+}
+
+/** Path data for polylines on screen, each segment cut to the box (Liang-Barsky); null breaks a line. */
+function clipLines(pts: ([number, number] | null)[], [x0, y0, x1, y1]: Box): string {
+  let d = ''
+  let pen: [number, number] | null = null
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1]
+    const b = pts[i]
+    if (!a || !b) continue
+    let t0 = 0
+    let t1 = 1
+    const dx = b[0] - a[0]
+    const dy = b[1] - a[1]
+    const ok = ([p, q]: [number, number]) => {
+      if (p === 0) return q >= 0
+      const r = q / p
+      if (p < 0) {
+        if (r > t1) return false
+        if (r > t0) t0 = r
+      } else {
+        if (r < t0) return false
+        if (r < t1) t1 = r
+      }
+      return true
+    }
+    if (!([[-dx, a[0] - x0], [dx, x1 - a[0]], [-dy, a[1] - y0], [dy, y1 - a[1]]] as [number, number][]).every(ok)) continue
+    const s0: [number, number] = [a[0] + t0 * dx, a[1] + t0 * dy]
+    const s1: [number, number] = [a[0] + t1 * dx, a[1] + t1 * dy]
+    if (!pen || pen[0] !== s0[0] || pen[1] !== s0[1]) d += `M${r1(s0[0])} ${r1(s0[1])}`
+    d += `L${r1(s1[0])} ${r1(s1[1])}`
+    pen = t1 === 1 ? b : null
+  }
+  return d
 }
 function screen(P: V3, k: Cam): [number, number] {
   const d = sub(P, k.C)
@@ -65,7 +130,8 @@ const horizonAt = (t: number, k: Cam): V3 => [0, 1, 2].map((i) => k.hc[i] + k.hr
 const horizonAngle = (P: V3, k: Cam) => Math.atan2(dot(P, k.e2), dot(P, k.e1))
 /** The outline of the globe as the camera sees it. */
 function silhouette(k: Cam): string {
-  const pts = Array.from({ length: 180 }, (_, i) => screen(horizonAt((i / 180) * 2 * Math.PI, k), k))
+  const pts = clipPoly(Array.from({ length: 180 }, (_, i) => screen(horizonAt((i / 180) * 2 * Math.PI, k), k)), k.box)
+  if (pts.length < 3) return ''
   return 'M' + pts.map(([x, y]) => `${r1(x)} ${r1(y)}`).join('L') + 'Z'
 }
 
@@ -135,21 +201,20 @@ function ringPath(ring: [number, number][], rot: Rot, k: Cam): string {
       exit = null
     }
   }
-  return 'M' + out.map(([x, y]) => `${r1(x)} ${r1(y)}`).join('L') + 'Z'
+  const cut2 = clipPoly(out, k.box)
+  if (cut2.length < 3) return ''
+  return 'M' + cut2.map(([x, y]) => `${r1(x)} ${r1(y)}`).join('L') + 'Z'
 }
 
 /** A line on the surface, broken wherever it passes behind. */
 function linePath(pts: [number, number][], rot: Rot, k: Cam): string {
-  let d = ''
-  let pen = false
-  for (const [lon, lat] of pts) {
-    const [x, y, on] = proj(lon, lat, rot, k)
-    if (on) {
-      d += `${pen ? 'L' : 'M'}${r1(x)} ${r1(y)}`
-      pen = true
-    } else pen = false
-  }
-  return d
+  return clipLines(
+    pts.map(([lon, lat]) => {
+      const [x, y, on] = proj(lon, lat, rot, k)
+      return on ? ([x, y] as [number, number]) : null
+    }),
+    k.box,
+  )
 }
 
 /** Points along the great circle between two places, raised above the surface in the middle like a flight. */
@@ -177,8 +242,7 @@ function arcPoints(a: [number, number], b: [number, number], liftScale = 1, n = 
 
 /** A raised arc; hidden where the globe stands between it and the camera. */
 function arcPath(pts: [number, number, number][], rot: Rot, k: Cam): string {
-  let d = ''
-  let pen = false
+  const out: ([number, number] | null)[] = []
   for (const [lon, lat, h] of pts) {
     const u = vec(lon, lat, rot)
     const Q: V3 = [u[0] * h, u[1] * h, u[2] * h]
@@ -189,13 +253,9 @@ function arcPath(pts: [number, number, number][], rot: Rot, k: Cam): string {
     const Cc = dot(k.C, k.C) - 1
     const disc = B * B - 4 * A * Cc
     const t = disc < 0 ? 2 : (-B - Math.sqrt(disc)) / (2 * A)
-    if (t > 0.999) {
-      const [x, y] = screen(Q, k)
-      d += `${pen ? 'L' : 'M'}${r1(x)} ${r1(y)}`
-      pen = true
-    } else pen = false
+    out.push(t > 0.999 ? screen(Q, k) : null)
   }
-  return d
+  return clipLines(out, k.box)
 }
 
 function graticule(): [number, number][][] {
@@ -216,6 +276,7 @@ export function Globe({
   start = { lon: 0, lat: 30 },
   focus,
   still = false,
+  settle = false,
   view = 'round',
   zoom = 1,
 }: {
@@ -232,6 +293,8 @@ export function Globe({
   focus?: string
   /** No drift: the journey pages hold still until dragged. */
   still?: boolean
+  /** Drift back to the starting view a few seconds after the reader lets go (the footer globe). */
+  settle?: boolean
   /** round: the whole globe. band: its northern crescent across the page. */
   view?: 'round' | 'band' | 'side'
   /** Closer in than the view's own framing (1 is the view's own). */
@@ -278,6 +341,7 @@ export function Globe({
   const [hover, setHover] = useState<{ kind: 'place' | 'journey'; id: string } | null>(null)
   const drag = useRef<{ x: number; y: number; rot: Rot; moved: boolean } | null>(null)
   const touched = useRef(false)
+  const lastTouch = useRef(0)
   const paused = useRef(false)
   const svg = useRef<SVGSVGElement>(null)
   // Fit each label's tag to the text as drawn (the estimate above is only for the first paint).
@@ -305,6 +369,7 @@ export function Globe({
       if (!path.isPointInFill(p)) return
       e.preventDefault()
       touched.current = true
+      lastTouch.current = performance.now()
       // Pixels for a mouse wheel, lines for some; a pinch arrives as a wheel with ctrlKey and small deltas.
       const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
       const rate = e.ctrlKey ? 0.01 : 0.0015
@@ -363,12 +428,29 @@ export function Globe({
       if (free && speed > 0.001) {
         phase += dt * speed
         setRot({ lon: start.lon + (Math.sin(phase / 9000) * 14) / zoom, lat: start.lat })
+      } else if (settle && touched.current && !drag.current && !paused.current && t - lastTouch.current > 2500) {
+        // Left alone after a drag or zoom: ease the turn and the zoom back to where the sway is, then let it sway on.
+        const a = Math.min(1, dt / 600)
+        const r = rotNow.current
+        let dl = start.lon + (Math.sin(phase / 9000) * 14) / zoom - r.lon
+        while (dl > 180) dl -= 360
+        while (dl < -180) dl += 360
+        const next = { lon: r.lon + dl * a, lat: r.lat + (start.lat - r.lat) * a }
+        const z = zoomNow.current + (1 - zoomNow.current) * a
+        zoomNow.current = zoomTo.current = Math.abs(z - 1) < 0.002 ? 1 : z
+        rotNow.current = next
+        setRot(next)
+        setWz(zoomNow.current)
+        if (Math.abs(dl) < 0.05 && Math.abs(next.lat - start.lat) < 0.05 && zoomNow.current === 1) {
+          touched.current = false
+          speed = 0
+        }
       }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [start.lon, start.lat, still, zoom])
+  }, [settle, start.lon, start.lat, still, zoom])
 
   const scale = useCallback(() => {
     const el = svg.current
@@ -391,6 +473,7 @@ export function Globe({
     if (!d.moved && Math.hypot(dx, dy) > 4) {
       d.moved = true
       touched.current = true
+      lastTouch.current = performance.now()
       ;(e.currentTarget as Element).setPointerCapture?.(e.pointerId)
     }
     if (d.moved) setRot({ lon: d.rot.lon - (dx / k.rpx) * 57, lat: Math.max(-80, Math.min(80, d.rot.lat + (dy / k.rpx) * 57)) })
@@ -479,7 +562,10 @@ export function Globe({
         onPointerUp={onUp}
         onPointerCancel={onUp}
         onPointerEnter={() => (paused.current = true)}
-        onPointerLeave={() => (paused.current = false)}
+        onPointerLeave={() => {
+          paused.current = false
+          lastTouch.current = performance.now()
+        }}
       >
         <defs>
           <clipPath id={`gl-disc-${uid}`}>
