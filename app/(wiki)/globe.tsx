@@ -442,7 +442,9 @@ export function Globe({
             <path d={disc} />
           </clipPath>
         </defs>
-        <path d={disc} className="gl-halo" />
+        {/* The blurred halo only while the horizon is near the view: zoomed in, the disc is tens of thousands of
+            pixels across and a blur that size makes the browser drop the layer for a frame (the flashing band). */}
+        {k.rpx < 1400 ? <path d={disc} className="gl-halo" /> : null}
         <path ref={sea} d={disc} className="gl-sea" />
         <g clipPath={`url(#gl-disc-${uid})`}>
           {grat.map((l, i) => (
