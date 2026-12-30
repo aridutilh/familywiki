@@ -77,6 +77,21 @@ function vec(lon: number, lat: number, rot: Rot): V3 {
   const cosP = Math.cos(p)
   return [cosP * Math.sin(l), Math.cos(p0) * Math.sin(p) - Math.sin(p0) * cosP * Math.cos(l), Math.sin(p0) * Math.sin(p) + Math.cos(p0) * cosP * Math.cos(l)]
 }
+/** The [lon, lat] under a point of the drawing, or null off the globe: the camera ray's first hit on the sphere. */
+function unproject(x: number, y: number, rot: Rot, k: Cam): [number, number] | null {
+  const a = (x - k.cx) / k.f
+  const b = -(y - k.cy) / k.f
+  const d = unit([0, 1, 2].map((i) => k.fwd[i] + a * k.right[i] + b * k.up[i]) as V3)
+  const cd = dot(k.C, d)
+  const disc = cd * cd - (dot(k.C, k.C) - 1)
+  if (disc < 0) return null
+  const t = -cd - Math.sqrt(disc)
+  const P = [0, 1, 2].map((i) => k.C[i] + t * d[i]) as V3
+  const p0 = rot.lat * RAD
+  const sinP = Math.max(-1, Math.min(1, Math.cos(p0) * P[1] + Math.sin(p0) * P[2]))
+  const l = Math.atan2(P[0], -Math.sin(p0) * P[1] + Math.cos(p0) * P[2])
+  return [rot.lon + l / RAD, Math.asin(sinP) / RAD]
+}
 function proj(lon: number, lat: number, rot: Rot, k: Cam): [number, number, boolean] {
   const P = vec(lon, lat, rot)
   const [x, y] = screen(P, k)
@@ -251,6 +266,15 @@ export function Globe({
   const disc = useMemo(() => silhouette(k), [k])
   const router = useRouter()
   const [rot, setRot] = useState<Rot>(start)
+  // The zoom animation works from refs, so wheel events between renders build on the latest state.
+  const zoomTo = useRef(1)
+  const zoomNow = useRef(1)
+  const zoomRaf = useRef(0)
+  const anchor = useRef<{ x: number; y: number; lon: number; lat: number } | null>(null)
+  const rotNow = useRef<Rot>(start)
+  const camNow = useRef(k)
+  rotNow.current = rot
+  camNow.current = k
   const [hover, setHover] = useState<{ kind: 'place' | 'journey'; id: string } | null>(null)
   const drag = useRef<{ x: number; y: number; rot: Rot; moved: boolean } | null>(null)
   const touched = useRef(false)
@@ -284,11 +308,41 @@ export function Globe({
       // Pixels for a mouse wheel, lines for some; a pinch arrives as a wheel with ctrlKey and small deltas.
       const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
       const rate = e.ctrlKey ? 0.01 : 0.0015
-      setWz((z) => Math.min(view === 'side' ? 4 : 12, Math.max(view === 'round' ? 0.6 : 0.4, z * Math.exp(-dy * rate))))
+      const z = zoomTo.current
+      zoomTo.current = Math.min(view === 'side' ? 4 : 12, Math.max(view === 'round' ? 0.6 : 0.4, z * Math.exp(-dy * rate)))
+      // Zoom toward the pointer: the place under it stays under it as the globe grows.
+      const at = unproject(p.x, p.y, rotNow.current, camNow.current)
+      anchor.current = at ? { x: p.x, y: p.y, lon: at[0], lat: at[1] } : null
+      if (!zoomRaf.current) zoomRaf.current = requestAnimationFrame(zoomStep)
+    }
+    // Each frame closes a fifth of the gap to the target zoom, then turns the globe so the anchor sits under the pointer.
+    const zoomStep = () => {
+      zoomRaf.current = 0
+      const cur = zoomNow.current
+      const target = zoomTo.current
+      const next = Math.abs(target - cur) < cur * 0.002 ? target : cur + (target - cur) * 0.22
+      zoomNow.current = next
+      const kNext = camera(next === 1 ? g : { ...g, f: g.f * next })
+      let r = rotNow.current
+      const an = anchor.current
+      if (an) {
+        for (let i = 0; i < 3; i++) {
+          const [sx, sy] = screen(vec(an.lon, an.lat, r), kNext)
+          r = { lon: r.lon + ((sx - an.x) / kNext.rpx) * 57, lat: Math.max(-80, Math.min(80, r.lat - ((sy - an.y) / kNext.rpx) * 57)) }
+        }
+      }
+      rotNow.current = r
+      setRot(r)
+      setWz(next)
+      if (next !== target) zoomRaf.current = requestAnimationFrame(zoomStep)
     }
     el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
-  }, [view])
+    return () => {
+      el.removeEventListener('wheel', onWheel)
+      cancelAnimationFrame(zoomRaf.current)
+      zoomRaf.current = 0
+    }
+  }, [view, g])
   const grat = useMemo(graticule, [])
   const arcs = useMemo(() => journeys.map((j) => ({ j, pts: arcPoints(j.from, j.to, view === 'band' ? 0.35 : view === 'side' ? 0.6 : 1) })), [journeys, view])
 
