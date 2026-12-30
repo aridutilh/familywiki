@@ -113,6 +113,10 @@
 .globe-round { position: relative; justify-self: center; width: 100%; max-width: 760px; }
 .globe-svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: grab; user-select: none; overflow: visible; }
 .globe-svg:active { cursor: grabbing; }
+/* The globe is two stacked layers (globe.tsx): the map, kept on its own compositor layer so hovering never repaints it, and the lines, dots and names on top. */
+.globe { position: relative; }
+.globe .gl-base { pointer-events: none; will-change: transform; }
+.globe .gl-over { position: absolute; inset: 0; width: 100%; height: 100%; }
 .globe .gl-sea { fill: color-mix(in srgb, var(--paternal) 9%, var(--paper)); }
 .globe .gl-grat { fill: none; stroke: color-mix(in srgb, var(--ink) 9%, transparent); stroke-width: 0.8; }
 .globe .gl-land { fill: color-mix(in srgb, var(--ink) 13%, var(--paper)); stroke: color-mix(in srgb, var(--ink) 34%, transparent); stroke-width: 0.7; stroke-linejoin: round; }

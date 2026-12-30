@@ -413,32 +413,15 @@ export function Globe({
   const caption = hover?.kind === 'place' ? places.find((p) => p.id === hover.id) : undefined
   const capJourney = hover?.kind === 'journey' ? journeys.find((j) => j.id === hover.id) : focus ? journeys.find((j) => j.id === focus) : undefined
 
-  return (
-    <div className={`globe globe-${view}${focus ? ' globe-focus' : ''}`}>
-      <svg
-        ref={svg}
-        viewBox={`0 0 ${g.w} ${g.h}`}
-        preserveAspectRatio={view === 'round' ? 'xMidYMid meet' : view === 'side' ? 'xMinYMid slice' : 'xMidYMin slice'}
-        className="globe-svg"
-        role="img"
-        aria-label={"A globe of the places in the family's story and the crossings between them. Drag to turn it; scroll over it to zoom."}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        onPointerEnter={() => (paused.current = true)}
-        onPointerLeave={() => (paused.current = false)}
-      >
+  const mapLayer = useMemo(
+    () => (
+      <>
         <defs>
           <radialGradient id={`gl-shade-${uid}`} cx="0.38" cy="0.32" r="0.75">
             <stop offset="0" className="gl-s0" />
             <stop offset="1" className="gl-s1" />
           </radialGradient>
-          <radialGradient id={`gl-glow-${uid}`} cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0.86" className="gl-g0" />
-            <stop offset="1" className="gl-g1" />
-          </radialGradient>
-          <clipPath id={`gl-disc-${uid}`}>
+          <clipPath id={`gl-base-disc-${uid}`}>
             <path d={disc} />
           </clipPath>
         </defs>
@@ -446,7 +429,7 @@ export function Globe({
             pixels across and a blur that size makes the browser drop the layer for a frame (the flashing band). */}
         {k.rpx < 1400 ? <path d={disc} className="gl-halo" /> : null}
         <path ref={sea} d={disc} className="gl-sea" />
-        <g clipPath={`url(#gl-disc-${uid})`}>
+        <g clipPath={`url(#gl-base-disc-${uid})`}>
           {grat.map((l, i) => (
             <path key={i} d={linePath(l, rot, k)} className="gl-grat" />
           ))}
@@ -460,6 +443,38 @@ export function Globe({
         <path d={disc} fill={`url(#gl-shade-${uid})`} className="gl-light" />
         <path d={disc} className="gl-rim" />
 
+      </>
+    ),
+    [rot, k, disc, land, lakes, borders, regions, rivers, grat, uid],
+  )
+
+  return (
+    <div className={`globe globe-${view}${focus ? ' globe-focus' : ''}`}>
+      {/* Two layers: the map underneath never changes on hover, so the browser keeps it painted, and only the
+          small layer of lines, dots and names on top repaints. (One layer flashed when zoomed in: hovering repainted
+          a map tens of thousands of pixels wide.) */}
+      <svg viewBox={`0 0 ${g.w} ${g.h}`} preserveAspectRatio={view === 'round' ? 'xMidYMid meet' : view === 'side' ? 'xMinYMid slice' : 'xMidYMin slice'} className="globe-svg gl-base" aria-hidden="true">
+        {mapLayer}
+      </svg>
+      <svg
+        ref={svg}
+        viewBox={`0 0 ${g.w} ${g.h}`}
+        preserveAspectRatio={view === 'round' ? 'xMidYMid meet' : view === 'side' ? 'xMinYMid slice' : 'xMidYMin slice'}
+        className="globe-svg gl-over"
+        role="img"
+        aria-label={"A globe of the places in the family's story and the crossings between them. Drag to turn it; scroll over it to zoom."}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+        onPointerEnter={() => (paused.current = true)}
+        onPointerLeave={() => (paused.current = false)}
+      >
+        <defs>
+          <clipPath id={`gl-disc-${uid}`}>
+            <path d={disc} />
+          </clipPath>
+        </defs>
         <g className="gl-arcs" clipPath={view !== 'round' ? `url(#gl-disc-${uid})` : undefined}>
           {arcs.map(({ j, pts }) => {
             const d = arcPath(pts, rot, k)
