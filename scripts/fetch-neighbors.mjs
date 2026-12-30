@@ -86,9 +86,16 @@ async function fetchTowns(p, level) {
 for (const p of todo) {
   try {
     // Towns are admin level 8 in most of Europe and New England; where a country cuts its map another way,
-    // or a place has few level-8 neighbors, take the next level up as well.
+    // or a place has few level-8 neighbors, take the next level up as well, then the next one down.
     let towns_ = await fetchTowns(p, 8)
     if (towns_.length < 3 || p.lon < -50) towns_ = [...towns_, ...(await fetchTowns(p, 7))]
+    // Some countries draw only a few large districts at level 8 (Ireland's municipal districts; its electoral
+    // divisions are level 9): when level 8 is that sparse, take the finer level if it has more.
+    if (towns_.length < 6) {
+      await sleep(4000)
+      const finer = await fetchTowns(p, 9)
+      if (finer.length > towns_.length) towns_ = finer
+    }
     const towns = towns_
     fs.writeFileSync(path.join(OUT, `${p.id}.json`), JSON.stringify(towns))
     console.log(`${p.id}: ${towns.length} towns`)

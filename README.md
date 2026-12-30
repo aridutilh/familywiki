@@ -77,7 +77,7 @@ npm run globe        # world/globe.json, the globe's land, borders and rivers, f
 
 The first two ask public servers, slowly (about a request a second, and a few seconds between places), and only for places that don't have data yet; add `-- --only lyon,boston` to fetch particular places again. Overpass is often busy: if a place fails, run it again later. The last two need Natural Earth's GeoJSON files in `.ne/` (from https://www.naturalearthdata.com, or the GeoJSON copies at https://github.com/nvkelso/natural-earth-vector): `ne_10m_land`, `ne_50m_land`, `ne_50m_lakes`, `ne_50m_rivers_lake_centerlines`, `ne_50m_admin_0_boundary_lines_land` and `ne_10m_admin_1_states_provinces_lines`.
 
-In the demo, the Irish towns have outlines but no neighbors (Overpass was busy), which shows the simpler map you get with less data.
+Neighbors are the towns at OpenStreetMap's admin level 8 (communes in France, towns in New England). Where a country draws only a few large districts at that level, the script takes the finer level instead: in Ireland that's the electoral divisions, which is what the demo's Skibbereen, Cobh and Ennis pages show. If Overpass is busy, run `npm run neighbors -- --only <place-id>` again later.
 
 Credits for the map data: town outlines © OpenStreetMap contributors (ODbL) and IGN via geo.api.gouv.fr (Licence Ouverte); land, lakes, rivers and borders from Natural Earth (public domain).
 
