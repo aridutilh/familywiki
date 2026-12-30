@@ -276,7 +276,7 @@ export function Globe({
   start = { lon: 0, lat: 30 },
   focus,
   still = false,
-  settle = false,
+  settle = true,
   view = 'round',
   zoom = 1,
 }: {
@@ -293,7 +293,7 @@ export function Globe({
   focus?: string
   /** No drift: the journey pages hold still until dragged. */
   still?: boolean
-  /** Drift back to the starting view a few seconds after the reader lets go (the footer globe). */
+  /** Drift back to the starting view a few seconds after the reader lets go (on by default). */
   settle?: boolean
   /** round: the whole globe. band: its northern crescent across the page. */
   view?: 'round' | 'band' | 'side'
@@ -413,7 +413,9 @@ export function Globe({
 
   // A slow sway around the starting point until the reader takes hold of the globe.
   useEffect(() => {
-    if (still || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // A still globe (the journey pages) doesn't sway, but still drifts home after being turned.
+    const amp = still ? 0 : 14
     let raf = 0
     // The sway's own clock only runs while it moves, so stopping under the pointer and starting again pick up from
     // the same spot; the speed eases down to a stop and back up over about a second instead of jumping.
@@ -425,14 +427,14 @@ export function Globe({
       last = t
       const free = !touched.current && !drag.current
       speed += ((free && !paused.current ? 1 : 0) - speed) * Math.min(1, dt / 350)
-      if (free && speed > 0.001) {
+      if (free && speed > 0.001 && !still) {
         phase += dt * speed
-        setRot({ lon: start.lon + (Math.sin(phase / 9000) * 14) / zoom, lat: start.lat })
+        setRot({ lon: start.lon + (Math.sin(phase / 9000) * amp) / zoom, lat: start.lat })
       } else if (settle && touched.current && !drag.current && !paused.current && t - lastTouch.current > 2500) {
         // Left alone after a drag or zoom: ease the turn and the zoom back to where the sway is, then let it sway on.
         const a = Math.min(1, dt / 600)
         const r = rotNow.current
-        let dl = start.lon + (Math.sin(phase / 9000) * 14) / zoom - r.lon
+        let dl = start.lon + (Math.sin(phase / 9000) * amp) / zoom - r.lon
         while (dl > 180) dl -= 360
         while (dl < -180) dl += 360
         const next = { lon: r.lon + dl * a, lat: r.lat + (start.lat - r.lat) * a }
