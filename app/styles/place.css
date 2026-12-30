@@ -1,0 +1,274 @@
+/*
+ * Place and journey pages, the outlines of places wherever a place is named, and the globe on the Places page.
+ * The map at the head of a place page sits behind the title, full width and faint; the place itself is the one
+ * shape drawn in the side's color.
+ */
+
+/* ---------- a place named in running text ---------- */
+.pl-shape { flex: none; overflow: visible; }
+.pl-shape path { fill: color-mix(in srgb, var(--tone, var(--ink)) 22%, transparent); stroke: var(--tone, var(--ink)); stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.prose a.pl { white-space: nowrap; }
+.prose a.pl .pl-shape { display: inline-block; width: 0.78em; height: 0.78em; margin: 0 0.16em 0 0.02em; vertical-align: -0.06em; opacity: 0.85; transition: opacity 0.15s var(--ease), transform 0.2s var(--ease); }
+.prose a.pl:hover .pl-shape { opacity: 1; transform: scale(1.25); }
+.rc-chip .pl-shape { width: 13px; height: 13px; }
+.ph-card .rc-place .pl-shape path { fill: color-mix(in srgb, var(--ink) 8%, transparent); stroke: var(--muted); }
+.ph-card .rc-place:hover .pl-shape path { stroke: var(--tone); }
+
+/* ---------- the place page ---------- */
+.place-page { position: relative; }
+.ph-map { position: absolute; z-index: 0; top: -96px; left: 50%; width: 100vw; height: 520px; transform: translateX(-50%); pointer-events: none; overflow: hidden; }
+.ph-map .ph-inset-land { fill: none; stroke: none; }
+.ph-map .ph-land { fill: color-mix(in srgb, var(--ink) 5%, transparent); stroke: color-mix(in srgb, var(--ink) 30%, transparent); }
+.ph-map .ph-water { fill: color-mix(in srgb, var(--paternal) 8%, transparent); stroke: color-mix(in srgb, var(--paternal) 30%, transparent); }
+.ph-map .ph-river { fill: none; stroke: color-mix(in srgb, var(--paternal) 42%, transparent); stroke-linecap: round; stroke-linejoin: round; }
+.ph-map .ph-stream { fill: none; stroke: color-mix(in srgb, var(--paternal) 24%, transparent); stroke-linecap: round; }
+.ph-map .ph-border { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-dasharray: 4 3; }
+.ph-map .ph-other { fill: color-mix(in srgb, var(--ink) 3%, transparent); stroke: color-mix(in srgb, var(--ink) 24%, transparent); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ph-map .ph-town { font-family: var(--sans); font-size: 12px; letter-spacing: 0.01em; fill: color-mix(in srgb, var(--ink) 50%, transparent); }
+.ph-map .ph-here { fill: color-mix(in srgb, var(--tone) 28%, transparent); stroke: var(--tone); stroke-width: 1.8; stroke-linejoin: round; }
+.ph-map .ph-near-here circle { fill: var(--tone); }
+.ph-map .ph-shape { fill: color-mix(in srgb, var(--tone) 34%, transparent); stroke: var(--tone); stroke-linejoin: round; stroke-width: 1.6; animation: ph-in 0.9s 0.1s var(--ease-out) both; transform-box: fill-box; transform-origin: center; }
+.ph-map .ph-mark { fill: var(--tone); }
+.ph-map .ph-near circle { fill: color-mix(in srgb, var(--ink) 45%, transparent); }
+.ph-map .ph-near text { font-family: var(--sans); font-size: 12px; fill: color-mix(in srgb, var(--ink) 55%, transparent); }
+@keyframes ph-in { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
+
+.ph-head { position: relative; z-index: 1; padding-top: 330px; max-width: 700px; margin-inline: auto; border-bottom: 0; margin-bottom: 18px; }
+.ph-head::after { display: none; }
+.ph-top { display: block; }
+.ph-crumbs { color: var(--danger); letter-spacing: 0.12em; }
+.ph-crumbs a { color: inherit; text-decoration: none; border: 0; }
+.ph-crumbs .ph-side { color: var(--faint); }
+.ph-head .record-name { margin-top: 10px; }
+.ph-note { max-width: 36ch; }
+.ph-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; }
+.ph-specimen { width: 112px; height: 112px; margin-top: -6px; overflow: visible; }
+.ph-specimen path { fill: color-mix(in srgb, var(--tone) 42%, var(--page)); stroke: color-mix(in srgb, var(--tone) 80%, white); stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; animation: ph-in 0.9s 0.1s var(--ease-out) both; transform-box: fill-box; transform-origin: center; }
+.ph-card { margin-top: 22px; background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--line); border-radius: var(--r-m); padding: 16px 20px 6px; backdrop-filter: blur(6px); }
+.ph-years .ph-span { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.2; margin-top: 2px; font-variant-numeric: lining-nums; }
+.ph-card .ph-facts { margin-top: 10px; background: none; border: 0; border-radius: 0; padding: 0; }
+.ph-card .ph-facts .facts-row:first-child { border-top: 1px solid var(--line-soft); }
+.ph-facts .facts-row:has(.rc-chips) { grid-template-columns: 120px minmax(0, 1fr); }
+.rc-plain { background: transparent; border-color: transparent; padding-left: 4px; color: var(--ink-2); }
+.ph-gmaps { text-align: right; margin-top: 10px; font-size: 12.5px; }
+.ph-gmaps a { color: var(--faint); }
+.ph-gmaps a:hover { color: var(--ink); }
+
+.ph-body { position: relative; z-index: 1; max-width: 700px; margin-inline: auto; }
+.ph-sec { margin-top: 44px; }
+.ph-h { padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.ph-passage + .ph-passage { margin-top: 22px; }
+.ph-passage .prose p { margin: 0; }
+.ph-passage strong { font-weight: 600; }
+.ph-from { font-size: 12.5px; color: var(--faint); margin-top: 6px; }
+.ph-from a { color: var(--ink-2); }
+.ph-events { list-style: none; padding: 0; margin: 0; }
+.ph-events li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); font-family: var(--serif); font-size: 16px; line-height: 1.4; }
+.ph-events .ph-when { font-family: var(--sans); font-size: 12px; color: var(--faint); padding-top: 3px; }
+.ph-events a { color: var(--ink); }
+.ph-events small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+@media (max-width: 720px) {
+  .ph-map { height: 300px; top: -70px; }
+  .ph-head { padding-top: 190px; }
+  .ph-specimen { width: 72px; height: 72px; }
+  .ph-facts .facts-row:has(.rc-chips) { grid-template-columns: 1fr; }
+  .ph-events li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .ph-map .ph-here { fill: color-mix(in srgb, var(--tone) 30%, transparent); stroke: var(--tone); stroke-linejoin: round; }
+.ph-map .ph-near-here circle { fill: var(--tone); }
+.ph-map .ph-shape { animation: none; } }
+@media print { .ph-map { display: none; } .ph-head { padding-top: 0; } }
+
+/* ---------- the globe ---------- */
+.globe-hero { position: relative; margin: -28px 0 44px; }
+.globe-band { position: relative; left: 50%; width: 100vw; transform: translateX(-50%); height: clamp(460px, 64vh, 720px); }
+.globe-band .globe-svg { width: 100%; height: 100%; overflow: hidden; }
+.globe-band::after { content: ''; position: absolute; inset: auto 0 0 0; height: 140px; background: linear-gradient(color-mix(in srgb, var(--page) 0%, transparent), var(--page) 92%); pointer-events: none; }
+/* The top edge fades up into the masthead, as the bottom fades into the page. */
+.globe-band::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto 0; height: 110px; background: linear-gradient(var(--page), color-mix(in srgb, var(--page) 0%, transparent)); pointer-events: none; }
+/* The caption sits under the band, to the right of the title. */
+.globe-band .globe-cap { top: calc(100% - 4px); bottom: auto; left: auto; right: max(24px, calc((100vw - var(--wide)) / 2 + 32px)); width: 330px; max-width: none; background: none; border: 0; border-left: 2px solid var(--line); border-radius: 0; padding: 4px 0 4px 16px; backdrop-filter: none; }
+.globe-band .gl-sea { fill: color-mix(in srgb, var(--paternal) 7%, var(--page)); }
+.globe-band .gl-land { fill: color-mix(in srgb, var(--ink) 17%, var(--page)); stroke: color-mix(in srgb, var(--ink) 40%, transparent); stroke-width: 0.8; }
+.globe-band .gl-grat { stroke: color-mix(in srgb, var(--ink) 7%, transparent); }
+.globe-band .gl-g0 { stop-opacity: 0; }
+.globe-band .gl-g1 { stop-opacity: 0; }
+.globe-band .gl-halo { fill: none; stroke: color-mix(in srgb, var(--paternal) 11%, transparent); stroke-width: 40; filter: blur(20px); }
+.globe-band .gl-rim { stroke: color-mix(in srgb, var(--paternal) 40%, transparent); stroke-width: 1.2; }
+.globe-band .gl-arc-line { stroke-width: 1.5; opacity: 0.7; }
+.globe-band .gl-arc.on .gl-arc-line, .globe-band .gl-arc:hover .gl-arc-line { stroke-width: 3; opacity: 1; }
+.globe-band .gl-dot-mark { stroke-width: 1; }
+.globe-band .gl-labels text { font-size: 13px; font-weight: 450; fill: var(--ink-2); }
+.globe-band .gl-labels text.gl-l3 { font-size: 14.5px; font-weight: 600; fill: var(--ink); }
+.gh-text { margin-top: -40px; position: relative; z-index: 1; pointer-events: none; }
+/* The block overlaps the foot of the globe: only its own text and key take the pointer. */
+.gh-text > * { pointer-events: auto; }
+/* The title, up in the sky to the top left of the globe. */
+.gh-title { position: absolute; z-index: 1; top: 3%; left: 0; pointer-events: none; }
+.gh-title .page-title { font-size: clamp(56px, 7vw, 104px); line-height: 0.95; margin: 4px 0 0; text-shadow: 0 0 40px var(--page); }
+.gh-title .eyebrow { margin: 0; }
+.gh-text .map-intro { max-width: 52ch; }
+.gh-text .plate-key { margin-top: 18px; }
+.globe-round { position: relative; justify-self: center; width: 100%; max-width: 760px; }
+.globe-svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: grab; user-select: none; overflow: visible; }
+.globe-svg:active { cursor: grabbing; }
+.globe .gl-sea { fill: color-mix(in srgb, var(--paternal) 9%, var(--paper)); }
+.globe .gl-grat { fill: none; stroke: color-mix(in srgb, var(--ink) 9%, transparent); stroke-width: 0.8; }
+.globe .gl-land { fill: color-mix(in srgb, var(--ink) 13%, var(--paper)); stroke: color-mix(in srgb, var(--ink) 34%, transparent); stroke-width: 0.7; stroke-linejoin: round; }
+.globe .gl-lake { fill: color-mix(in srgb, var(--paternal) 9%, var(--paper)); stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 0.5; }
+.globe .gl-light { pointer-events: none; }
+.globe .gl-s0 { stop-color: #fff; stop-opacity: 0.07; }
+.globe .gl-s1 { stop-color: #000; stop-opacity: 0.32; }
+.globe .gl-g0 { stop-color: var(--paternal); stop-opacity: 0.1; }
+.globe .gl-g1 { stop-color: var(--paternal); stop-opacity: 0; }
+.globe-round .gl-halo { fill: none; stroke: color-mix(in srgb, var(--paternal) 14%, transparent); stroke-width: 30; filter: blur(14px); }
+.globe .gl-rim { fill: none; stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1; }
+.globe .gl-arc { cursor: pointer; }
+.globe .gl-arc-hit { fill: none; stroke: transparent; stroke-width: 16; }
+.globe .gl-arc-line { fill: none; stroke: var(--tone); stroke-width: 2.2; stroke-linecap: round; opacity: 0.8; transition: opacity 0.2s var(--ease), stroke-width 0.2s var(--ease); stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: gl-draw 2.2s 0.3s var(--ease-out) forwards; }
+.globe .gl-arc.on .gl-arc-line, .globe .gl-arc:hover .gl-arc-line, .globe .gl-arc:focus-visible .gl-arc-line { opacity: 1; stroke-width: 3.6; }
+.globe .gl-arc.dim .gl-arc-line { opacity: 0.22; }
+.globe .gl-dot { cursor: pointer; }
+.globe .gl-dot-hit { fill: transparent; }
+.globe .gl-dot-mark { fill: var(--tone); stroke: var(--paper); stroke-width: 1.4; transition: transform 0.15s var(--ease); }
+.globe .gl-dot.w1 .gl-dot-mark { opacity: 0.75; }
+.globe .gl-dot.on .gl-dot-mark, .globe .gl-dot:hover .gl-dot-mark, .globe .gl-dot:focus-visible .gl-dot-mark { transform: scale(1.7); opacity: 1; }
+.globe .gl-labels text { font-family: var(--sans); font-size: 15px; font-weight: 500; fill: var(--ink); stroke: none;  }
+.globe .gl-label { cursor: pointer; }
+.globe .gl-label-bg { fill: var(--page); opacity: 0.78; stroke: none; }
+.globe .gl-label:hover text, .globe .gl-label.on text { fill: var(--coral); }
+.globe a:focus { outline: none; }
+.globe-cap { position: absolute; left: 0; bottom: 4%; max-width: 300px; min-height: 64px; padding: 12px 14px; background: color-mix(in srgb, var(--card) 86%, transparent); border: 1px solid var(--line); border-radius: var(--r-m); backdrop-filter: blur(6px); pointer-events: none; }
+.globe-cap .label { color: var(--tone); }
+.globe-cap .gc-title { font-family: var(--display); font-size: 21px; font-weight: 600; line-height: 1.15; margin-top: 2px; }
+.globe-cap .gc-note { font-size: 13px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
+.globe-cap .gc-hint { font-size: 13px; line-height: 1.45; color: var(--faint); }
+@keyframes gl-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .globe .gl-arc-line { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; } }
+@media (max-width: 860px) {
+  .globe-band { height: 260px; }
+  .globe-band .globe-cap { display: none; }
+  .gh-text { margin-top: 0; }
+  .globe-hero { display: flex; flex-direction: column; }
+  .gh-title { position: static; order: -1; margin-bottom: -8px; }
+  .gh-title .page-title { font-size: 48px; }
+  .globe-band { height: 300px; }
+}
+@media print { .globe-hero .globe { display: none; } }
+
+/* ---------- a journey page ---------- */
+.jp-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px; align-items: center; }
+.jp-head { border-bottom: 0; margin-bottom: 0; padding-top: 30px; }
+.jp-head::after { display: none; }
+.jp-head .record-name { margin-top: 10px; }
+.jp-to { font-style: italic; font-weight: 400; color: var(--faint); }
+.jp-ends { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 18px; padding-bottom: 16px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.jp-arrow { align-self: center; margin-top: 16px; color: var(--faint); font-family: var(--display); font-size: 26px; line-height: 1; }
+.jp-end { display: grid; gap: 3px; color: var(--ink); text-decoration: none; border: 0; }
+.jp-end:hover { text-decoration: none; }
+.jp-end:hover .jp-end-name { color: var(--tone); }
+.jp-end .label { margin-bottom: 2px; }
+.jp-end-name { display: inline-flex; align-items: center; gap: 9px; font-family: var(--display); font-size: 24px; font-weight: 500; line-height: 1.15; transition: color 0.15s var(--ease); }
+.jp-end-where { font-size: 12.5px; color: var(--faint); }
+.jp-grid { position: relative; display: block; min-height: 560px; }
+.jp-grid .jp-head { position: relative; z-index: 1; max-width: min(620px, 56%); }
+/* The globe beside the title: close over the route, running off the page's right edge and up under the
+   masthead, and fading into the page on the left and below, so it has no edge of its own. */
+.jp-globe { position: absolute; z-index: 0; top: -150px; right: calc(50% - 50vw); width: min(64vw, 1100px); height: 820px; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 62%, transparent 96%); mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 62%, transparent 96%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.jp-globe .globe { position: absolute; inset: 0; pointer-events: auto; }
+.jp-globe .globe-svg { width: 100%; height: 100%; }
+.globe-side .gl-halo, .globe-side .gl-rim { display: none; }
+.globe-side .gl-sea { fill: color-mix(in srgb, var(--paternal) 7%, var(--page)); }
+.globe-side .gl-land { fill: color-mix(in srgb, var(--ink) 12%, var(--page)); stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 0.8; }
+.globe-side .gl-g0, .globe-side .gl-g1 { stop-opacity: 0; }
+.globe-side .gl-arc-line { stroke-width: 3; opacity: 1; }
+.globe-side .gl-labels text { font-size: 16px; font-weight: 600; }
+.globe-side .gl-dot-mark { stroke-width: 1.6; }
+.jp-globe .globe-cap { display: none; }
+.jp-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); }
+.jp-pager a { display: grid; gap: 4px; color: var(--ink); font-family: var(--display); font-size: 19px; }
+.jp-pager .jp-next { text-align: right; }
+@media (max-width: 860px) { .jp-grid { min-height: 0; padding-top: 250px; } .jp-grid .jp-head { max-width: none; } .jp-globe { top: -90px; right: auto; left: 50%; transform: translateX(-50%); width: 100vw; height: 400px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 55%, transparent 100%); } .jp-ends { grid-template-columns: 1fr; } }
+
+
+/* ---------- the Places page, under the globe ---------- */
+.px-section { margin-top: 72px; }
+.px-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.px-head h2 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; margin: 0; }
+.px-head p { margin: 0; color: var(--faint); font-family: var(--sans); font-size: 13px; text-align: right; }
+.px .pl-shape path { stroke-width: 1.2; }
+.px-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--tone); flex: none; }
+
+.px-journeys { list-style: none; margin: 0; padding: 0; }
+.px-journeys li { border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.px-journeys a { display: grid; grid-template-columns: 64px minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 13px 4px; color: inherit; text-decoration: none; border: 0; transition: background 0.15s var(--ease); }
+.px-journeys a:hover { background: color-mix(in srgb, var(--tone) 7%, transparent); }
+.px-year { font-family: var(--display); font-size: 22px; color: var(--tone); font-variant-numeric: oldstyle-nums; }
+.px-route { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-family: var(--sans); font-size: 14px; font-weight: 500; }
+.px-end { display: inline-flex; align-items: center; gap: 6px; }
+.px-arrow { color: var(--faint); }
+.px-label { font-size: 16px; line-height: 1.45; color: var(--muted); }
+.px-journeys a:hover .px-label { color: var(--ink); }
+
+.px-region { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.px-region-name { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.15; }
+.px-region-name span { display: block; margin-top: 3px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.px-region-name em { display: block; margin-top: 6px; font-style: normal; font-family: var(--sans); font-size: 12px; color: var(--faint); }
+.px-places { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 10px; }
+.px-places li.w3 { grid-column: span 2; }
+.px-places a { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 8px 10px; border-radius: var(--r-m); color: inherit; text-decoration: none; border: 0; transition: background 0.15s var(--ease); }
+.px-places a:hover { background: color-mix(in srgb, var(--tone) 9%, transparent); }
+.px-places a > svg, .px-places a > .px-dot { grid-row: span 2; justify-self: center; }
+.px-places .w1 a > svg, .px-places .w2 a > svg { width: 28px; height: 28px; }
+.px-name { font-family: var(--sans); font-size: 14px; font-weight: 500; line-height: 1.25; }
+.px-years { font-family: var(--sans); font-size: 12px; color: var(--faint); }
+.px-places .w3 a { grid-template-rows: auto auto auto; align-items: start; padding: 12px; background: color-mix(in srgb, var(--card) 60%, transparent); border: 1px solid var(--line); }
+.px-places .w3 a > svg { grid-row: span 3; }
+.px-places .w3 .px-name { font-family: var(--display); font-size: 21px; font-weight: 500; }
+.px-note { grid-column: 2; margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.px-places .w1 .px-name { color: var(--muted); font-weight: 400; }
+.px-more { margin: 28px 0 0; font-family: var(--sans); font-size: 14px; }
+.px-more a { color: var(--muted); }
+
+@media (max-width: 760px) {
+  .px-head { display: block; }
+  .px-head p { text-align: left; margin-top: 6px; }
+  .px-journeys a { grid-template-columns: 48px minmax(0, 1fr); }
+  .px-label { grid-column: 2; }
+  .px-region { grid-template-columns: 1fr; gap: 10px; }
+  .px-places { grid-template-columns: 1fr 1fr; }
+  .px-places li.w3 { grid-column: span 2; }
+}
+.px-region-name { position: sticky; top: 84px; align-self: start; }
+.jp-head .ph-facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin-top: 0; }
+.jp-head .ph-facts .facts-row { display: grid; grid-template-columns: 1fr; gap: 4px; border: 0; padding: 14px 0 12px; }
+.jp-head .ph-facts .facts-row:nth-child(n + 3) { grid-column: 1 / -1; grid-template-columns: 140px 1fr; align-items: baseline; border-top: 1px solid var(--line); }
+.jp-head .ph-card .ph-facts .facts-row:first-child { border-top: 0; }
+.ph-map .ph-sea { fill: color-mix(in srgb, var(--paternal) 16%, transparent); stroke: none; }
+.ph-map .ph-other { fill: color-mix(in srgb, var(--ink) 4%, var(--page)); }
+/* The tilted map: sea under everything, land over it, then water, town lines, rivers and roads. */
+.ph-map { height: 560px; top: -110px; }
+.ph-map .ph-sea { fill: color-mix(in srgb, var(--paternal) 14%, var(--page)); stroke: none; }
+.ph-map .ph-land { fill: color-mix(in srgb, var(--ink) 5%, var(--page)); stroke: color-mix(in srgb, var(--paternal) 35%, transparent); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ph-map .ph-lake { fill: color-mix(in srgb, var(--paternal) 14%, var(--page)); stroke: color-mix(in srgb, var(--paternal) 30%, transparent); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.ph-map .ph-other { fill: none; stroke: color-mix(in srgb, var(--ink) 18%, transparent); stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ph-map .ph-river { fill: none; stroke: color-mix(in srgb, var(--paternal) 45%, transparent); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ph-map .ph-road { fill: none; stroke: color-mix(in srgb, var(--coral) 20%, transparent); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ph-map .ph-here { fill: color-mix(in srgb, var(--tone) 34%, transparent); stroke: var(--tone); stroke-width: 1.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ph-map .ph-town { font-family: var(--sans); letter-spacing: 0.01em; fill: color-mix(in srgb, var(--ink) 52%, transparent); }
+@media (max-width: 720px) { .ph-map { height: 320px; top: -70px; } }
+.ph-map .ph-land { stroke: none; }
+.ph-map .ph-towns { fill: color-mix(in srgb, var(--ink) 5%, var(--page)); stroke: none; }
+/* Closer in, the globe draws borders (countries firmer, regions faint) and the larger rivers. */
+.globe .gl-border { fill: none; stroke: color-mix(in srgb, var(--ink) 38%, transparent); stroke-width: 0.9; stroke-linejoin: round; }
+.globe .gl-region { fill: none; stroke: color-mix(in srgb, var(--ink) 20%, transparent); stroke-width: 0.6; stroke-dasharray: 3 2.5; stroke-linejoin: round; }
+.globe .gl-river { fill: none; stroke: color-mix(in srgb, var(--paternal) 45%, transparent); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The About page: the reader's home ground as a map across the top, fading into the page under the title. */
+.about-page { position: relative; }
+.about-page .ph-map { height: 520px; top: -96px; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 92%); mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 92%); }
+.about-body { position: relative; z-index: 1; padding-top: 250px; }
+@media (max-width: 720px) { .about-page .ph-map { height: 320px; top: -70px; } .about-body { padding-top: 150px; } }
+@media print { .about-body { padding-top: 0; } }
+.ph-map .ph-water { fill-rule: evenodd; stroke: none; }

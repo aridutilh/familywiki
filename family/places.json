@@ -1,0 +1,114 @@
+{
+  "places": [
+    {
+      "id": "brignais",
+      "name": "Brignais",
+      "region": "Rhône",
+      "country": "France",
+      "lat": 45.6739,
+      "lon": 4.7542,
+      "side": "paternal",
+      "years": "1838 to 1926",
+      "note": "A market town of vineyards and orchards southwest of Lyon, where the Lafonts farmed for at least three generations."
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon",
+      "region": "Rhône",
+      "country": "France",
+      "lat": 45.764,
+      "lon": 4.8357,
+      "side": "paternal",
+      "years": "1895 to 2015",
+      "note": "Étienne Lafont came here in 1895 to set type; his son and grandson ran the family print shop on the slopes of the Croix-Rousse."
+    },
+    {
+      "id": "villeurbanne",
+      "name": "Villeurbanne",
+      "region": "Rhône",
+      "country": "France",
+      "lat": 45.7719,
+      "lon": 4.8902,
+      "side": "paternal",
+      "years": "1898 to 1960",
+      "note": "The industrial town on Lyon's eastern edge where the Roches lived and Émile Roche worked as a machinist."
+    },
+    {
+      "id": "givors",
+      "name": "Givors",
+      "region": "Rhône",
+      "country": "France",
+      "lat": 45.5906,
+      "lon": 4.7689,
+      "side": "paternal",
+      "years": "1901 to 1922",
+      "note": "The industrial town where the Gier meets the Rhône, where Rose Michon grew up, the daughter of a glassworks foreman."
+    },
+    {
+      "id": "sathonay-camp",
+      "name": "Sathonay-Camp",
+      "region": "Rhône",
+      "country": "France",
+      "lat": 45.8236,
+      "lon": 4.8744,
+      "side": "paternal",
+      "years": "1951 to 1952",
+      "note": "The army camp north of Lyon where Henri Lafont did his military service."
+    },
+    {
+      "id": "skibbereen",
+      "name": "Skibbereen",
+      "region": "County Cork",
+      "country": "Ireland",
+      "lat": 51.55,
+      "lon": -9.2667,
+      "side": "maternal",
+      "years": "c. 1866 to 1891",
+      "note": "The market town in West Cork that Patrick Brennan and Bridget Murphy both left for Boston."
+    },
+    {
+      "id": "cobh",
+      "name": "Cobh",
+      "region": "County Cork",
+      "country": "Ireland",
+      "lat": 51.8503,
+      "lon": -8.2967,
+      "side": "maternal",
+      "years": "1889 to 1923",
+      "note": "The harbor town, then called Queenstown, from which both Brennan emigrants sailed."
+    },
+    {
+      "id": "ennis",
+      "name": "Ennis",
+      "region": "County Clare",
+      "country": "Ireland",
+      "lat": 52.8436,
+      "lon": -8.9864,
+      "side": "maternal",
+      "years": "1903 to 1923",
+      "note": "Nora Keane's home town, which she left at twenty for a job in a Boston household."
+    },
+    {
+      "id": "boston",
+      "name": "Boston",
+      "region": "Massachusetts",
+      "country": "United States",
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "side": "both",
+      "years": "1889 to today",
+      "note": "Four generations of Brennans lived in South Boston and Dorchester; Sam was born here."
+    },
+    {
+      "id": "quincy",
+      "name": "Quincy",
+      "region": "Massachusetts",
+      "country": "United States",
+      "lat": 42.2529,
+      "lon": -71.0023,
+      "side": "maternal",
+      "years": "1966 to 2019",
+      "note": "The city south of Boston where Thomas and Margaret Brennan bought a house and raised their children."
+    }
+  ]
+}

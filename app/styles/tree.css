@@ -1,0 +1,367 @@
+/* The family tree: the fan chart, the pedigree charts, the reach ledger and the relatives. */
+
+/* Type sizes for SVG text, half-unit steps (fs-24 = 12px). Per-item sizes come from these classes. */
+.fs-16 { font-size: 8px; } .fs-17 { font-size: 8.5px; } .fs-18 { font-size: 9px; } .fs-19 { font-size: 9.5px; }
+.fs-20 { font-size: 10px; } .fs-21 { font-size: 10.5px; } .fs-22 { font-size: 11px; } .fs-23 { font-size: 11.5px; }
+.fs-24 { font-size: 12px; } .fs-25 { font-size: 12.5px; } .fs-26 { font-size: 13px; } .fs-27 { font-size: 13.5px; }
+.fs-28 { font-size: 14px; } .fs-29 { font-size: 14.5px; } .fs-30 { font-size: 15px; } .fs-31 { font-size: 15.5px; }
+.fs-32 { font-size: 16px; } .fs-33 { font-size: 16.5px; } .fs-34 { font-size: 17px; } .fs-35 { font-size: 17.5px; }
+.fs-36 { font-size: 18px; } .fs-37 { font-size: 18.5px; } .fs-38 { font-size: 19px; } .fs-39 { font-size: 19.5px; }
+.fs-40 { font-size: 20px; }
+
+/* ---------- Fan chart ---------- */
+.fan { margin: 0; }
+.fan-stage { position: relative; }
+.fan-scroll { overflow: visible; }
+.fan-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fan-shape { stroke: var(--page); stroke-width: 1.6; stroke-linejoin: round; transition: opacity 0.25s var(--ease), fill 0.25s var(--ease); }
+.fan-guide { fill: none; stroke: none; }
+
+/* Side color, deepening toward the root person: the inner rings carry the most ink. */
+.fan-w.known.paternal .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 12%, var(--card)); }
+.fan-w.known.maternal .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 12%, var(--card)); }
+.fan-w.known.paternal.g1 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 38%, var(--card)); }
+.fan-w.known.maternal.g1 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 38%, var(--card)); }
+.fan-w.known.paternal.g2 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 29%, var(--card)); }
+.fan-w.known.maternal.g2 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 29%, var(--card)); }
+.fan-w.known.paternal.g3 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 22%, var(--card)); }
+.fan-w.known.maternal.g3 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 22%, var(--card)); }
+.fan-w.known.paternal.g4 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 16%, var(--card)); }
+.fan-w.known.maternal.g4 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 16%, var(--card)); }
+.fan-w.known.paternal.g5 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 11%, var(--card)); }
+.fan-w.known.maternal.g5 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 11%, var(--card)); }
+.fan-w.known.paternal.g6 .fan-shape, .fan-w.known.paternal.g7 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 55%, var(--card)); }
+.fan-w.known.maternal.g6 .fan-shape, .fan-w.known.maternal.g7 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 55%, var(--card)); }
+.fan-w.known.self .fan-shape { fill: color-mix(in srgb, var(--self-fill) 34%, var(--card)); }
+
+/* Unknown ancestors: an empty wedge over a hatch, outlined in a dashed rule. */
+.fan-hatch-src { color: var(--line); opacity: 0.75; }
+.fan a:hover, .ped-svg a:hover { text-decoration: none; }
+.fan-w.unknown .fan-shape { fill: transparent; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.fan-hatch { stroke: none; }
+
+.fan-t-name { font-family: var(--serif); font-weight: 600; fill: var(--ink); letter-spacing: -0.005em; }
+.fan-t-life { font-family: var(--sans); font-weight: 500; fill: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.fan-t-unknown { font-family: var(--serif); font-style: italic; fill: var(--faint); }
+.fan-w.self .fan-t-name { font-family: var(--display); font-weight: 700; }
+.fan-t-under { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--self); }
+.fan-w.known.paternal.g1 .fan-t-name, .fan-w.known.paternal.g2 .fan-t-name { fill: color-mix(in srgb, var(--paternal) 55%, var(--ink)); }
+.fan-w.known.maternal.g1 .fan-t-name, .fan-w.known.maternal.g2 .fan-t-name { fill: color-mix(in srgb, var(--maternal) 55%, var(--ink)); }
+
+a.fan-w { cursor: pointer; }
+a.fan-w:focus { outline: none; }
+a.fan-w:focus-visible .fan-shape { stroke: var(--link); stroke-width: 2.5; }
+.fan.has-focus .fan-w:not(.is-lit) .fan-shape { opacity: 0.32; }
+.fan.has-focus .fan-w:not(.is-lit) text { opacity: 0.4; }
+.fan.has-focus .fan-hatch-src { opacity: 0.45; }
+.fan-w.is-lit .fan-shape { stroke: var(--card); stroke-width: 2; }
+.fan-w.is-active.paternal .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 46%, var(--card)); }
+.fan-w.is-active.maternal .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 46%, var(--card)); }
+.fan-w.is-active.unknown .fan-shape { fill: var(--target); stroke: var(--faint); }
+.fan-w text { pointer-events: none; transition: opacity 0.25s var(--ease); }
+.fan-trace { pointer-events: none; }
+.fan-trace path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
+.fan-trace circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.4; }
+
+/* The base line under the fan, with counts per ring and side. */
+.fan-base { stroke: var(--ink); stroke-width: 1; opacity: 0.5; }
+.fan-tick { stroke: var(--faint); stroke-width: 1; }
+.fan-count-n { font-family: var(--display); font-size: 19px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.fan-count-n.paternal { fill: var(--paternal); }
+.fan-count-n.maternal { fill: var(--maternal); }
+.fan-count-of { fill: var(--faint); font-size: 14px; }
+.fan-side-total { font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.fan-side-total.paternal { fill: var(--paternal); }
+.fan-side-total.maternal { fill: var(--maternal); }
+.fan-deep { margin-top: 10px; }
+.fan-deep ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 24px; margin-top: 8px; }
+.fan-deep a, .fan-deep li > span { display: flex; flex-direction: column; padding: 6px 0 6px 12px; border-left: 3px solid color-mix(in srgb, var(--paternal) 55%, var(--card)); min-height: 44px; color: var(--ink); }
+.fan-deep a:hover { text-decoration: none; }
+.fan-deep a:hover .fan-deep-name, .fan-deep li.is-lit .fan-deep-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.fan-deep li.is-lit a { border-left-color: var(--paternal); }
+.fan-deep li.maternal a, .fan-deep li.maternal > span { border-left-color: color-mix(in srgb, var(--maternal) 55%, var(--card)); }
+.fan-deep li.maternal .fan-deep-name { color: var(--maternal); }
+.fan-deep-name { font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--paternal); }
+.fan-deep-life { font-size: 12px; color: var(--muted); }
+
+/* Corners: the two side headings, replaced by the card while a name on that side is pointed at. */
+.fan-corner { position: absolute; top: 0; width: min(258px, 25%); }
+.fan-corner.left { left: 0; }
+.fan-corner.right { right: 0; text-align: right; }
+.fan-corner-title { font-family: var(--display); font-size: 38px; font-weight: 600; line-height: 1; margin-top: 4px; }
+.side-paternal .fan-corner-title { color: var(--paternal); }
+.side-maternal .fan-corner-title { color: var(--maternal); }
+.fan-corner-note { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--muted); margin-top: 6px; }
+.fan-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); box-shadow: var(--shadow-lift); padding: 12px 15px 13px; text-align: left; animation: fan-card-in 0.18s var(--ease); position: relative; }
+.fan-card::before { content: ''; position: absolute; left: -1px; right: -1px; top: -1px; height: 3px; border-radius: var(--r-m) var(--r-m) 0 0; background: var(--self); }
+.fan-card.side-paternal::before { background: var(--paternal); }
+.fan-card.side-maternal::before { background: var(--maternal); }
+.fan-card.is-unknown { border-style: dashed; }
+.fan-card.is-unknown::before { background: var(--line); }
+.fan-card-name { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.05; margin-top: 5px; text-wrap: balance; }
+.fan-card.is-unknown .fan-card-name { font-style: italic; color: var(--muted); }
+.fan-card-life { font-size: 13px; color: var(--ink-2); margin-top: 5px; line-height: 1.4; }
+.fan-card-rel { font-family: var(--serif); font-size: 14px; color: var(--ink-2); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-soft); line-height: 1.4; }
+.fan-card-rel span { display: block; font-family: var(--sans); font-size: 12px; color: var(--muted); margin-top: 2px; }
+.fan-card-note { font-family: var(--serif); font-style: italic; font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+.fan-card-open { display: none; }
+@keyframes fan-card-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.fan-mobile-card, .fan-swipe { display: none; }
+
+.fan-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 12.5px; color: var(--muted); margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.fan-key .key { margin: 0 6px 0 0; }
+.key.hatch { border-radius: 2px; background: repeating-linear-gradient(45deg, var(--line) 0 1.2px, transparent 1.2px 4px); outline: 1px dashed var(--line); outline-offset: -1px; }
+.fan-key-hint { margin-left: auto; font-family: var(--serif); font-style: italic; font-size: 13.5px; }
+
+.fan.compact .fan-corner-title { font-size: 30px; }
+.fan.compact .fan-corner-note { display: none; }
+
+@media (max-width: 760px) {
+  .fan-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -16px; padding: 8px 16px 0; mask-image: linear-gradient(90deg, transparent 0, var(--ink) 34px, var(--ink) calc(100% - 34px), transparent 100%); }
+  .fan-scroll::-webkit-scrollbar { display: none; }
+  .fan-svg { width: 940px; max-width: none; }
+  .fan.compact .fan-svg { width: 720px; }
+  .fan-swipe { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: var(--serif); font-style: italic; font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+  .fan-swipe span { font-family: var(--sans); font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .fan-swipe span:first-child { color: var(--paternal); }
+  .fan-swipe span:first-child::before { content: '\2190\00a0'; }
+  .fan-swipe span:last-child { color: var(--maternal); }
+  .fan-swipe span:last-child::after { content: '\00a0\2192'; }
+  .fan-corner { display: none; }
+  .fan-mobile-card { display: block; margin-top: 12px; min-height: 120px; }
+  .fan-mobile-hint { font-family: var(--serif); font-style: italic; font-size: 14.5px; color: var(--muted); padding: 14px 16px; border: 1px dashed var(--line); border-radius: var(--r-m); }
+  .fan-card-open { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; border-radius: var(--r-s); background: var(--ink); color: var(--card); font-weight: 600; font-size: 14px; }
+  .fan-card-open:hover { text-decoration: none; }
+  .fan-key-hint { display: none; }
+}
+
+/* ---------- Page ---------- */
+.tree-head { margin-bottom: 36px; }
+.tree-standfirst { font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 62ch; margin-top: 14px; text-wrap: pretty; }
+.tree-fan-section { margin-bottom: 72px; }
+
+/* ---------- Pedigree ---------- */
+.ped { margin: 4px 0 10px; }
+.pan { position: relative; }
+.pan-scroll { overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--wash); padding: 20px 22px 18px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.pan.is-wide .pan-scroll { cursor: grab; }
+.pan-scroll.is-dragging { cursor: grabbing; user-select: none; }
+.pan.is-wide:not(.at-start):not(.at-end) .pan-scroll { mask-image: linear-gradient(90deg, transparent 0, var(--ink) 56px, var(--ink) calc(100% - 56px), transparent 100%); }
+.pan.is-wide.at-start:not(.at-end) .pan-scroll { mask-image: linear-gradient(90deg, var(--ink) calc(100% - 72px), transparent 100%); }
+.pan.is-wide.at-end:not(.at-start) .pan-scroll { mask-image: linear-gradient(90deg, transparent 0, var(--ink) 72px); }
+.extra-chart .pan-scroll { border: 0; background: none; padding: 6px 0 10px; border-radius: 0; }
+.pan.is-fit .pan-scroll svg { width: 100%; height: auto; }
+.pan-tools { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 10px; }
+.pan-hint { font-family: var(--serif); font-style: italic; font-size: 13.5px; color: var(--muted); }
+.pan-fit { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; min-height: 34px; }
+.pan-fit:hover { border-color: var(--faint); color: var(--ink); }
+.ped-svg { display: block; overflow: visible; }
+.ped-gen { font-family: var(--sans); font-size: 10.5px; font-weight: 700; fill: var(--ink-2); letter-spacing: 0.13em; text-transform: uppercase; }
+.ped-count { font-family: var(--serif); font-style: italic; font-size: 13px; fill: var(--muted); }
+.ped-rule { stroke: var(--line); stroke-width: 1; }
+.ped-line { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.ped-line.paternal { stroke: color-mix(in srgb, var(--paternal) 35%, var(--line)); }
+.ped-line.maternal { stroke: color-mix(in srgb, var(--maternal) 35%, var(--line)); }
+.ped-box { fill: var(--card); stroke: var(--line); stroke-width: 1; transition: stroke 0.15s var(--ease); }
+.ped-card.is-root .ped-box { fill: var(--self-wash); }
+.ped-card.is-root.paternal .ped-box { fill: var(--paternal-wash); }
+.ped-card.is-root.maternal .ped-box { fill: var(--maternal-wash); }
+.ped-bar { fill: var(--self); }
+.ped-card.paternal .ped-bar { fill: var(--paternal); }
+.ped-card.maternal .ped-bar { fill: var(--maternal); }
+.ped-kin { font-family: var(--sans); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--faint); }
+.ped-card.paternal .ped-kin { fill: color-mix(in srgb, var(--paternal) 70%, var(--faint)); }
+.ped-card.maternal .ped-kin { fill: color-mix(in srgb, var(--maternal) 70%, var(--faint)); }
+.ped-card.self .ped-kin { fill: var(--self); }
+.ped-name { font-family: var(--serif); font-weight: 600; fill: var(--ink); }
+.ped-name.n15 { font-size: 15px; } .ped-name.n14 { font-size: 14px; } .ped-name.n13 { font-size: 13px; } .ped-name.n12 { font-size: 12.5px; }
+.ped-life { font-family: var(--sans); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.ped-link:hover .ped-box, .ped-link:focus-visible .ped-box { stroke: var(--ink-2); stroke-width: 1.5; }
+.ped-link:hover .ped-name { text-decoration: underline; text-decoration-thickness: 1px; }
+.ped-link:focus { outline: none; }
+.ped-stub-line { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.ped-stub-box { fill: transparent; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.ped-stub-text { font-family: var(--serif); font-style: italic; font-size: 12px; fill: var(--faint); }
+.ped-narrow { display: none; }
+.ped .pedigree-key { margin-top: 12px; }
+
+/* The phone list: each person with their parents indented beneath, on a thread of the side's color. */
+.ped-list, .ped-list ol { list-style: none; }
+.ped-list ol { margin-left: 9px; padding-left: 10px; border-left: 1.5px solid var(--line); }
+.ped-li.paternal > ol { border-left-color: color-mix(in srgb, var(--paternal) 40%, var(--line)); }
+.ped-li.maternal > ol { border-left-color: color-mix(in srgb, var(--maternal) 40%, var(--line)); }
+.ped-li { padding-top: 8px; }
+.ped-li-card { display: block; position: relative; padding: 10px 14px 11px 16px; min-height: 44px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); color: var(--ink); }
+.ped-li-card::before { content: ''; position: absolute; left: -1px; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--self); }
+.ped-li.paternal > .ped-li-card::before { background: var(--paternal); }
+.ped-li.maternal > .ped-li-card::before { background: var(--maternal); }
+a.ped-li-card:hover { text-decoration: none; border-color: var(--faint); }
+.ped-li-kin { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.ped-li.paternal > .ped-li-card .ped-li-kin { color: var(--paternal); }
+.ped-li.maternal > .ped-li-card .ped-li-kin { color: var(--maternal); }
+.ped-li-name { display: block; font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.3; margin-top: 2px; }
+.ped-li-life { display: block; font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+
+@media (max-width: 760px) {
+  .ped-wide { display: none; }
+  .ped-narrow { display: block; }
+}
+
+/* ---------- How far back ---------- */
+.reach { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.reach-gens { list-style: none; border-top: 1px solid var(--ink); }
+.reach-row { display: grid; grid-template-columns: 236px minmax(0, 1fr) 78px; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+.reach-name { font-family: var(--serif); font-size: 15.5px; color: var(--ink); display: flex; align-items: baseline; gap: 10px; }
+.reach-num { font-family: var(--display); font-size: 20px; font-weight: 600; color: var(--faint); width: 14px; font-variant-numeric: lining-nums; }
+.reach-bar { display: block; width: 100%; height: 14px; }
+.reach-bar rect.off { fill: var(--soft); }
+.reach-bar rect.on.paternal { fill: var(--paternal); }
+.reach-bar rect.on.maternal { fill: var(--maternal); }
+.reach-count { font-size: 13px; color: var(--muted); text-align: right; white-space: nowrap; }
+.reach-count strong { font-family: var(--display); font-size: 21px; font-weight: 600; color: var(--ink); font-variant-numeric: lining-nums proportional-nums; letter-spacing: 0; }
+.reach-sides { display: grid; gap: 16px; }
+.reach-side { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-l); padding: 18px 20px 6px; position: relative; overflow: hidden; }
+.reach-side::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--self); }
+.reach-side.side-paternal::before { background: var(--paternal); }
+.reach-side.side-maternal::before { background: var(--maternal); }
+.reach-side dl > div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-top: 1px solid var(--line-soft); }
+.reach-side dl > div:first-child { border-top: 0; }
+.reach-side dt { font-size: 12px; color: var(--muted); line-height: 1.35; padding-top: 3px; }
+.reach-side dd { font-family: var(--serif); font-size: 15px; line-height: 1.4; }
+.reach-big { display: block; font-family: var(--display); font-size: 32px; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+.side-paternal .reach-big { color: var(--paternal); }
+.side-maternal .reach-big { color: var(--maternal); }
+.reach-who { display: block; font-family: var(--sans); font-size: 12px; color: var(--muted); margin-top: 4px; }
+.reach-oldest { display: block; font-weight: 600; }
+.reach-oldest span { font-family: var(--sans); font-weight: 400; font-size: 12px; color: var(--muted); }
+
+/* ---------- Relatives ---------- */
+.rel-group { margin-top: 26px; }
+.rel-group:first-of-type { margin-top: 4px; }
+.rel-group-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.rel-group-head h3 { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.1; }
+.rel-group-head span { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--muted); }
+.rel-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.rel-card { display: flex; flex-direction: column; position: relative; padding: 16px 18px 15px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-l); color: var(--ink); box-shadow: var(--shadow); transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease); }
+.rel-card::before { content: ''; position: absolute; left: 18px; top: -1px; width: 36px; height: 3px; border-radius: 0 0 2px 2px; background: var(--faint); }
+.rel-card.side-paternal::before { background: var(--paternal); }
+.rel-card.side-maternal::before { background: var(--maternal); }
+a.rel-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--faint); }
+.rel-name { font-family: var(--display); font-size: 23px; font-weight: 600; line-height: 1.1; text-wrap: balance; }
+.rel-life { font-size: 12.5px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.rel-relation { font-family: var(--serif); font-size: 14.5px; line-height: 1.45; color: var(--ink-2); margin-top: 10px; flex: 1; }
+.rel-open { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--link); margin-top: 12px; }
+.side-paternal .rel-open { color: var(--paternal); }
+.side-maternal .rel-open { color: var(--maternal); }
+
+@media (max-width: 900px) {
+  .reach { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .tree-standfirst { font-size: 17px; }
+  .reach-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .reach-bar { grid-column: 1 / -1; grid-row: 2; }
+  .reach-side dl > div { grid-template-columns: 1fr; gap: 4px; }
+  .rel-cards { grid-template-columns: 1fr; }
+}
+
+/* ---------- Print: the whole fan on one landscape sheet ---------- */
+/* Print: the tree on landscape sheets. The fan alone on the first, then how far back, then one sheet per side. */
+@page tree { size: landscape; margin: 12mm 14mm 14mm; }
+@media print {
+  .tree-page { page: tree; }
+  .tree-head { margin-bottom: 4pt; padding-bottom: 8pt; }
+  .tree-head .page-title { font-size: 24pt; }
+  .tree-standfirst { font-size: 9.5pt; max-width: none; margin-top: 4pt; }
+  .tree-fan-section { margin: 0; break-inside: avoid; break-after: page; }
+  .fan-scroll { overflow: visible; margin: 0; padding: 0; mask-image: none; }
+  .fan-svg { width: 100%; height: 130mm; max-width: none; }
+  .fan-corner { width: 22%; }
+  .fan-corner-title { font-size: 22pt; }
+  .fan-corner-note { font-size: 9pt; }
+  .fan-card, .fan-key-hint, .fan-mobile-card, .fan-swipe, .fan-trace { display: none !important; }
+  .fan-key { margin-top: 6pt; padding-top: 6pt; font-size: 8pt; }
+  .fan.has-focus .fan-w .fan-shape, .fan.has-focus .fan-w text { opacity: 1; }
+  .fan-deep { display: none; }
+  .tree-reach { break-after: page; margin-top: 0; }
+  .reach-row { padding: 6pt 0; }
+  .reach-sides { gap: 8pt; }
+  .reach-side { break-inside: avoid; padding: 8pt 12pt 2pt; }
+  .reach-side dl > div { padding: 4pt 0; grid-template-columns: 90pt minmax(0, 1fr); }
+  .reach-side dd { font-size: 9.5pt; }
+  .reach-big { font-size: 18pt; }
+  .tree-page > .side-paternal, .tree-page > .side-maternal { margin-top: 0; break-after: page; }
+  .tree-page .ped:not(.ped-deep) .ped-wide { display: block !important; }
+  .tree-page .ped:not(.ped-deep) .ped-narrow { display: none !important; }
+  .tree-page .ped-deep .ped-list { columns: 3; column-gap: 18pt; }
+  .tree-page .ped-deep .ped-list ol { margin-left: 1pt; padding-left: 4pt; }
+  .tree-page .ped-deep .ped-li-name { font-size: 8.5pt; }
+  .tree-page .ped-deep .ped-li { padding-top: 1.5pt; }
+  .tree-page .ped-deep .ped-li-card { line-height: 1.22; }
+  .tree-page .ped-deep .ped-li-life { font-size: 7pt; }
+  .pan-scroll { overflow: visible; border: 0; background: none; padding: 0; mask-image: none !important; }
+  .pan-scroll svg { width: 100%; height: auto; max-height: 160mm; }
+  .pan-tools { display: none; }
+  .ped .pedigree-key { margin-top: 4pt; }
+  .reach { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18pt; }
+  .rel-group { break-inside: auto; }
+  .rel-group-head { break-after: avoid-page; }
+  .rel-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8pt; }
+  .rel-card { box-shadow: none; padding: 8pt 10pt; break-inside: avoid; }
+  .rel-name { font-size: 13pt; }
+  .rel-relation { font-size: 9pt; margin-top: 4pt; }
+  .rel-open { display: none; }
+
+  /* Wherever the pedigree prints as a list (deep charts, and inside articles), set it as a compact register. */
+  .ped-narrow { display: block !important; }
+  .ped-wide { display: none; }
+  .ped-list { columns: 2; column-gap: 20pt; }
+  .ped-list ol { margin-left: 3pt; padding-left: 7pt; border-left-width: 0.8pt; }
+  .ped-li { padding-top: 2.5pt; }
+  .ped-li-card { min-height: 0; padding: 0 0 0 7pt; border: 0; border-radius: 0; background: none; break-inside: avoid; }
+  .ped-li-card::before { top: 1pt; bottom: 1pt; width: 1.6pt; }
+  .ped-li-kin { font-size: 5.8pt; }
+  .ped-li-name { display: inline; font-size: 9pt; }
+  .ped-li-life { display: inline; font-size: 7.5pt; margin-left: 4pt; }
+}
+.reach-side.side-maternal .reach-oldest a { color: var(--maternal); }
+.reach-side.side-paternal .reach-oldest a { color: var(--paternal); }
+
+/* Dark: the fill colors are deeper than the text colors, so the rings can carry more of them and still sit
+   quietly behind light names. */
+@media screen { :root[data-theme='dark'] .fan-w.known.paternal.g1 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 62%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-w.known.maternal.g1 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 62%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-w.known.paternal.g2 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 48%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-w.known.maternal.g2 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 48%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-w.known.paternal.g3 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 36%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-w.known.maternal.g3 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 36%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-w.known.paternal.g4 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 27%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-w.known.maternal.g4 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 27%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-w.known.paternal.g5 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 20%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-w.known.maternal.g5 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 20%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-w.known.self .fan-shape { fill: color-mix(in srgb, var(--self-fill) 70%, var(--card)); } }
+@media screen { :root[data-theme='dark'] .fan-hatch-src { opacity: 0.5; } }
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .fan-w.known.paternal.g1 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 62%, var(--card)); }
+  :root:not([data-theme='light']) .fan-w.known.maternal.g1 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 62%, var(--card)); }
+  :root:not([data-theme='light']) .fan-w.known.paternal.g2 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 48%, var(--card)); }
+  :root:not([data-theme='light']) .fan-w.known.maternal.g2 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 48%, var(--card)); }
+  :root:not([data-theme='light']) .fan-w.known.paternal.g3 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 36%, var(--card)); }
+  :root:not([data-theme='light']) .fan-w.known.maternal.g3 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 36%, var(--card)); }
+  :root:not([data-theme='light']) .fan-w.known.paternal.g4 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 27%, var(--card)); }
+  :root:not([data-theme='light']) .fan-w.known.maternal.g4 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 27%, var(--card)); }
+  :root:not([data-theme='light']) .fan-w.known.paternal.g5 .fan-shape { fill: color-mix(in srgb, var(--paternal-fill) 20%, var(--card)); }
+  :root:not([data-theme='light']) .fan-w.known.maternal.g5 .fan-shape { fill: color-mix(in srgb, var(--maternal-fill) 20%, var(--card)); }
+  :root:not([data-theme='light']) .fan-w.known.self .fan-shape { fill: color-mix(in srgb, var(--self-fill) 70%, var(--card)); }
+  :root:not([data-theme='light']) .fan-hatch-src { opacity: 0.5; }
+}
+
+/* The fan draws in ring by ring from the center outward, once, when the page arrives. */
+@keyframes fan-ring { from { opacity: 0; } to { opacity: 1; } }
+.fan-w { animation: fan-ring 0.5s var(--ease-out) both; }
+.fan-w.g1 { animation-delay: 0.08s; }
+.fan-w.g2 { animation-delay: 0.16s; }
+.fan-w.g3 { animation-delay: 0.24s; }
+.fan-w.g4 { animation-delay: 0.32s; }
+.fan-w.g5 { animation-delay: 0.4s; }
+.fan-w.g6, .fan-w.g7, .fan-w.g8 { animation-delay: 0.48s; }

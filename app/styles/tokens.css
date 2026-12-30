@@ -1,0 +1,129 @@
+/*
+ * Design tokens. Every other stylesheet uses these names and nothing hard-coded.
+ *
+ * The look: a family ledger. Warm paper, ink, fine rules, small-cap labels, a large display serif.
+ * Three colors carry meaning everywhere: blue is the paternal side, terracotta the maternal side, ochre is
+ * the root person and anything the two sides share.
+ *
+ * Theme: <html data-theme="light|dark"> when the reader has chosen; otherwise the system setting decides.
+ */
+:root {
+  --page: #ece7dc;
+  --paper: #f5f1e7;
+  --card: #fbf8f1;
+  --ink: #1d1a16;
+  --ink-2: #453f36;
+  --muted: #625a4d;
+  --faint: #776e5f;
+  --line: #cdc4b0;
+  --line-soft: #ddd6c5;
+  --soft: #e2dac8;
+  --wash: #f0ebdf;
+  --link: #2a5a8c;
+  --paternal: #23507c;
+  --maternal: #a2492a;
+  --self: #86651a;
+  --target: #f6e7a8;
+  --danger: #a3271c;
+  --shadow: 0 1px 2px rgba(40, 30, 10, 0.06), 0 8px 24px -12px rgba(40, 30, 10, 0.18);
+  --shadow-lift: 0 2px 4px rgba(40, 30, 10, 0.08), 0 18px 40px -16px rgba(40, 30, 10, 0.28);
+
+  /* The family colors as fills (fan wedges, bars, tiles). In light they are the colors themselves; in dark they
+     are deeper and more saturated, so a fill reads as a color and not as a grey wash. */
+  --paternal-fill: var(--paternal);
+  --maternal-fill: var(--maternal);
+  --self-fill: var(--self);
+
+  /* Tints of the three family colors, for fills behind text. The blue is set by hand: mixed into the warm paper it
+     turned grey, so this one is a clean pale blue with a little warmth left in it. */
+  --paternal-wash: #e2e8ef;
+  --maternal-wash: color-mix(in srgb, var(--maternal) 10%, var(--paper));
+  --self-wash: color-mix(in srgb, var(--self) 13%, var(--paper));
+
+  /* Type. --display for titles and numerals, --serif for reading, --sans for labels and controls. */
+  --display: var(--font-display), 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --serif: var(--font-serif), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sans: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* Shape and rhythm. */
+  --r-s: 4px;
+  --r-m: 8px;
+  --r-l: 14px;
+  --measure: 68ch;
+  --wide: 1240px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --hover-lift: translateY(-2px);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --page: #14110e;
+  --paper: #1b1815;
+  --card: #221e1a;
+  --ink: #eee6d6;
+  --ink-2: #cfc6b4;
+  --muted: #a99f8c;
+  --faint: #8d846f;
+  --line: #3a332b;
+  --line-soft: #2c2721;
+  --soft: #2c2721;
+  --wash: #1f1b17;
+  --link: #a6c9f0;
+  --paternal: #8fb9e6;
+  --maternal: #ea9b72;
+  --self: #dcbb62;
+  --paternal-fill: #3f6c9e;
+  --maternal-fill: #a95a35;
+  --self-fill: #a5832e;
+  --target: #4f4320;
+  --danger: #ef8d80;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.45), 0 22px 44px -18px rgba(0, 0, 0, 0.85);
+  --paternal-wash: color-mix(in srgb, var(--paternal-fill) 13%, var(--paper));
+  --maternal-wash: color-mix(in srgb, var(--maternal-fill) 13%, var(--paper));
+  --self-wash: color-mix(in srgb, var(--self-fill) 15%, var(--paper));
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --page: #14110e;
+    --paper: #1b1815;
+    --card: #221e1a;
+    --ink: #eee6d6;
+    --ink-2: #cfc6b4;
+    --muted: #a99f8c;
+    --faint: #8d846f;
+    --line: #3a332b;
+    --line-soft: #2c2721;
+    --soft: #2c2721;
+    --wash: #1f1b17;
+    --link: #a6c9f0;
+    --paternal: #8fb9e6;
+    --maternal: #ea9b72;
+    --self: #dcbb62;
+    --paternal-fill: #3f6c9e;
+    --maternal-fill: #a95a35;
+    --self-fill: #a5832e;
+    --target: #4f4320;
+    --danger: #ef8d80;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+    --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.45), 0 22px 44px -18px rgba(0, 0, 0, 0.85);
+    --paternal-wash: color-mix(in srgb, var(--paternal-fill) 13%, var(--paper));
+    --maternal-wash: color-mix(in srgb, var(--maternal-fill) 13%, var(--paper));
+    --self-wash: color-mix(in srgb, var(--self-fill) 15%, var(--paper));
+    color-scheme: dark;
+  }
+}
+
+/* Paper is always light: a reader in dark mode still prints ink on white. */
+@media print {
+  :root, :root[data-theme='dark'], :root:not([data-theme='light']) {
+    --page: #fff; --paper: #fff; --card: #fff; --wash: #f6f3ec; --soft: #eee8dc;
+    --ink: #111; --ink-2: #2b2722; --muted: #4f493f; --faint: #6b6355; --line: #bdb4a2; --line-soft: #d8d1c2;
+    --link: #111; --paternal: #23507c; --maternal: #a2492a; --self: #86651a;
+    --paternal-fill: #23507c; --maternal-fill: #a2492a; --self-fill: #86651a;
+    --paternal-wash: #eef1f4; --maternal-wash: #f7eee9; --self-wash: #f5f0e2;
+    --shadow: none; --shadow-lift: none;
+    color-scheme: light;
+  }
+}

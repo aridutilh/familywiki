@@ -1,0 +1,31 @@
+{
+  "name": "family-wiki-starter",
+  "private": true,
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "hash": "node scripts/hash-password.mjs",
+    "demo-documents": "python3 scripts/make-demo-documents.py",
+    "outlines": "node scripts/fetch-outlines.mjs",
+    "neighbors": "node scripts/fetch-neighbors.mjs",
+    "basemaps": "node scripts/build-basemaps.mjs",
+    "globe": "node scripts/build-globe.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.0",
+    "next": "16.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sanitize-html": "^2.18.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/sanitize-html": "^2.16.2",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "root": "me",
+  "people": {
+    "me": { "name": "Sam Lafont", "life": "b. 1998 · Boston", "living": true, "father": "paul", "mother": "anne" },
+    "paul": { "name": "Paul Lafont", "life": "b. 1965 · Lyon", "living": true, "father": "henri", "mother": "marie" },
+    "anne": { "name": "Anne Brennan", "life": "b. 1968 · Boston", "living": true, "father": "thomas", "mother": "margaret" },
+    "henri": { "name": "Henri Lafont", "life": "1931–2004 · Lyon", "father": "jean", "mother": "louise", "slug": "henri-lafont" },
+    "marie": { "name": "Marie Roche", "life": "1934–2015 · Villeurbanne, Lyon", "father": "emile", "mother": "rose", "slug": "marie-roche" },
+    "thomas": { "name": "Thomas Brennan", "life": "1936–2011 · Boston, Quincy", "father": "michael", "mother": "nora", "slug": "thomas-brennan" },
+    "margaret": { "name": "Margaret Walsh", "life": "1939–2019 · Boston, Quincy", "slug": "margaret-walsh" },
+    "jean": { "name": "Jean Lafont", "life": "1902–1971 · Lyon", "father": "etienne", "mother": "claudine", "slug": "jean-lafont" },
+    "louise": { "name": "Louise Berger", "life": "1905–1988 · Brignais, Lyon", "slug": "louise-berger" },
+    "emile": { "name": "Émile Roche", "life": "1898–1960 · Villeurbanne", "slug": "emile-roche" },
+    "rose": { "name": "Rose Michon", "life": "1901–1979 · Givors, Villeurbanne", "slug": "emile-roche" },
+    "michael": { "name": "Michael Brennan", "life": "1899–1968 · Boston", "father": "patrick", "mother": "bridget", "slug": "michael-brennan" },
+    "nora": { "name": "Nora Keane", "life": "1903–1990 · Ennis, Boston", "slug": "nora-keane" },
+    "etienne": { "name": "Étienne Lafont", "life": "1870–1932 · Brignais, Lyon", "father": "augustin", "mother": "jeanne", "slug": "etienne-lafont" },
+    "claudine": { "name": "Claudine Perret", "life": "1874–1940 · Brignais, Lyon", "slug": "etienne-lafont" },
+    "patrick": { "name": "Patrick Brennan", "life": "c. 1866–1931 · Skibbereen, Boston", "slug": "patrick-brennan" },
+    "bridget": { "name": "Bridget Murphy", "life": "c. 1869–1944 · Skibbereen, Boston", "slug": "patrick-brennan" },
+    "augustin": { "name": "Augustin Lafont", "life": "1838–1901 · Brignais", "slug": "augustin-lafont" },
+    "jeanne": { "name": "Jeanne Dumas", "life": "1842–1910 · Brignais", "slug": "augustin-lafont" }
+  },
+  "relatives": [
+    { "name": "Claire Lafont", "life": "1928–2010 · Lyon", "relation": "Great-aunt, Henri's elder sister", "slug": "henri-lafont" },
+    { "name": "Eileen Brennan", "life": "1930–2012 · Boston", "relation": "Great-aunt, Thomas's elder sister", "slug": "thomas-brennan" },
+    { "name": "Kevin Brennan", "life": "1941–2001 · Boston", "relation": "Great-uncle, Thomas's younger brother", "slug": "thomas-brennan" }
+  ]
+}

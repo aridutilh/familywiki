@@ -1,0 +1,11 @@
+{
+  "journeys": [
+    { "from": "cobh", "to": "boston", "year": 1889, "side": "maternal", "label": "Patrick Brennan sails from Queenstown to Boston", "slug": "patrick-brennan" },
+    { "from": "brignais", "to": "lyon", "year": 1895, "side": "paternal", "label": "Étienne Lafont leaves the vineyards to set type in Lyon", "slug": "etienne-lafont" },
+    { "from": "givors", "to": "villeurbanne", "year": 1922, "side": "paternal", "label": "Rose Michon marries Émile Roche and moves to Villeurbanne", "slug": "emile-roche" },
+    { "from": "ennis", "to": "boston", "year": 1923, "side": "maternal", "label": "Nora Keane emigrates from Clare to Boston", "slug": "nora-keane" },
+    { "from": "brignais", "to": "lyon", "year": 1926, "side": "paternal", "label": "Louise Berger marries Jean Lafont and moves to the city", "slug": "louise-berger" },
+    { "from": "villeurbanne", "to": "lyon", "year": 1956, "side": "paternal", "label": "Marie Roche marries Henri Lafont and moves across the river", "slug": "marie-roche" },
+    { "from": "boston", "to": "quincy", "year": 1966, "side": "maternal", "label": "Thomas and Margaret Brennan buy a house in Quincy", "slug": "thomas-brennan" }
+  ]
+}

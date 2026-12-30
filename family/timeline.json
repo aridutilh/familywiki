@@ -1,0 +1,474 @@
+{
+ "events": [
+  {
+   "year": 1838,
+   "date": "1838-11-02",
+   "approx": false,
+   "title": "Augustin Lafont is born in Brignais",
+   "text": "The son of a vine grower, in a house on the road to Chaponost.",
+   "side": "paternal",
+   "kind": "birth",
+   "slug": "augustin-lafont"
+  },
+  {
+   "year": 1842,
+   "date": "1842",
+   "approx": false,
+   "title": "Jeanne Dumas is born in Brignais",
+   "text": "A farmer's daughter from the hamlet above the town.",
+   "side": "paternal",
+   "kind": "birth",
+   "slug": "augustin-lafont"
+  },
+  {
+   "year": 1866,
+   "date": "1866-04-17",
+   "approx": false,
+   "title": "Augustin Lafont marries Jeanne Dumas in Brignais",
+   "text": "Both sign the register, which not every couple in the town could do.",
+   "side": "paternal",
+   "kind": "marriage",
+   "slug": "augustin-lafont"
+  },
+  {
+   "year": 1866,
+   "date": "1866",
+   "approx": true,
+   "title": "Patrick Brennan is born near Skibbereen",
+   "text": "No baptism has been found yet; the year comes from his age on later records.",
+   "side": "maternal",
+   "kind": "birth",
+   "slug": "patrick-brennan"
+  },
+  {
+   "year": 1869,
+   "date": "1869",
+   "approx": true,
+   "title": "Bridget Murphy is born near Skibbereen",
+   "text": "Her age varies by two years across the records that name her.",
+   "side": "maternal",
+   "kind": "birth",
+   "slug": "patrick-brennan"
+  },
+  {
+   "year": 1870,
+   "date": "1870-02-03",
+   "approx": false,
+   "title": "Étienne Lafont is born in Brignais",
+   "text": "The second of four children, and the only son to leave the land.",
+   "side": "paternal",
+   "kind": "birth",
+   "slug": "etienne-lafont"
+  },
+  {
+   "year": 1874,
+   "date": "1874",
+   "approx": false,
+   "title": "Claudine Perret is born in Brignais",
+   "text": "The daughter of the town's baker.",
+   "side": "paternal",
+   "kind": "birth",
+   "slug": "etienne-lafont"
+  },
+  {
+   "year": 1889,
+   "date": "1889-05",
+   "approx": false,
+   "title": "Patrick Brennan sails from Queenstown to Boston",
+   "text": "He arrives in May with a cousin's address in South Boston.",
+   "side": "maternal",
+   "kind": "move",
+   "slug": "patrick-brennan"
+  },
+  {
+   "year": 1891,
+   "date": "1891",
+   "approx": false,
+   "title": "Bridget Murphy sails from Queenstown to Boston",
+   "text": "She goes into service with a family in the Back Bay.",
+   "side": "maternal",
+   "kind": "move",
+   "slug": "patrick-brennan"
+  },
+  {
+   "year": 1893,
+   "date": "1893-10-08",
+   "approx": false,
+   "title": "Patrick Brennan marries Bridget Murphy in Boston",
+   "text": "At a parish church in South Boston.",
+   "side": "maternal",
+   "kind": "marriage",
+   "slug": "patrick-brennan"
+  },
+  {
+   "year": 1895,
+   "date": "1895",
+   "approx": false,
+   "title": "Étienne Lafont moves to Lyon",
+   "text": "He takes a job setting type at a print works near the Croix-Rousse.",
+   "side": "paternal",
+   "kind": "move",
+   "slug": "etienne-lafont"
+  },
+  {
+   "year": 1898,
+   "date": "1898",
+   "approx": false,
+   "title": "Émile Roche is born in Villeurbanne",
+   "text": "His father worked in one of the town's dye works.",
+   "side": "paternal",
+   "kind": "birth",
+   "slug": "emile-roche"
+  },
+  {
+   "year": 1899,
+   "date": "1899-06-24",
+   "approx": false,
+   "title": "Étienne Lafont marries Claudine Perret in Brignais",
+   "text": "He came home from Lyon to marry, and took her back to the city.",
+   "side": "paternal",
+   "kind": "marriage",
+   "slug": "etienne-lafont"
+  },
+  {
+   "year": 1899,
+   "date": "1899",
+   "approx": false,
+   "title": "Michael Brennan is born in Boston",
+   "text": "The eldest of Patrick and Bridget's five children.",
+   "side": "maternal",
+   "kind": "birth",
+   "slug": "michael-brennan"
+  },
+  {
+   "year": 1901,
+   "date": "1901",
+   "approx": false,
+   "title": "Augustin Lafont dies in Brignais",
+   "text": "At sixty-two, in the house where he was born.",
+   "side": "paternal",
+   "kind": "death",
+   "slug": "augustin-lafont"
+  },
+  {
+   "year": 1902,
+   "date": "1902-09-08",
+   "approx": false,
+   "title": "Jean Lafont is born in Lyon",
+   "text": "Born above the print works where his father set type.",
+   "side": "paternal",
+   "kind": "birth",
+   "slug": "jean-lafont"
+  },
+  {
+   "year": 1903,
+   "date": "1903",
+   "approx": false,
+   "title": "Nora Keane is born in Ennis",
+   "text": "The fourth of seven children of a carter and his wife.",
+   "side": "maternal",
+   "kind": "birth",
+   "slug": "nora-keane"
+  },
+  {
+   "year": 1905,
+   "date": "1905",
+   "approx": false,
+   "title": "Louise Berger is born in Brignais",
+   "text": "Her family kept an orchard on the slope above the town.",
+   "side": "paternal",
+   "kind": "birth",
+   "slug": "louise-berger"
+  },
+  {
+   "year": 1917,
+   "date": "1917",
+   "approx": false,
+   "title": "Émile Roche is called up",
+   "text": "He serves the last year of the war with an artillery regiment.",
+   "side": "paternal",
+   "kind": "war",
+   "slug": "emile-roche"
+  },
+  {
+   "year": 1922,
+   "date": "1922-05-13",
+   "approx": false,
+   "title": "Émile Roche marries Rose Michon in Givors",
+   "text": "They settle in Villeurbanne, near the works.",
+   "side": "paternal",
+   "kind": "marriage",
+   "slug": "emile-roche"
+  },
+  {
+   "year": 1923,
+   "date": "1923-04",
+   "approx": false,
+   "title": "Nora Keane sails from Queenstown to Boston",
+   "text": "Twenty years old, with eleven dollars and a job waiting.",
+   "side": "maternal",
+   "kind": "move",
+   "slug": "nora-keane"
+  },
+  {
+   "year": 1926,
+   "date": "1926-09-18",
+   "approx": false,
+   "title": "Jean Lafont marries Louise Berger in Brignais",
+   "text": "The wedding is in Louise's town; the couple live in Lyon.",
+   "side": "paternal",
+   "kind": "marriage",
+   "slug": "jean-lafont"
+  },
+  {
+   "year": 1928,
+   "date": "1928-06-30",
+   "approx": false,
+   "title": "Michael Brennan marries Nora Keane in Boston",
+   "text": "They meet at a dance hall on Dudley Street.",
+   "side": "maternal",
+   "kind": "marriage",
+   "slug": "michael-brennan"
+  },
+  {
+   "year": 1931,
+   "date": "1931",
+   "approx": false,
+   "title": "Patrick Brennan dies in Boston",
+   "text": "After forty years on the docks and in the city's street department.",
+   "side": "maternal",
+   "kind": "death",
+   "slug": "patrick-brennan"
+  },
+  {
+   "year": 1931,
+   "date": "1931-03-12",
+   "approx": false,
+   "title": "Henri Lafont is born in Lyon",
+   "text": "The second child of Jean and Louise.",
+   "side": "paternal",
+   "kind": "birth",
+   "slug": "henri-lafont"
+  },
+  {
+   "year": 1932,
+   "date": "1932",
+   "approx": false,
+   "title": "Étienne Lafont dies in Lyon",
+   "text": "His son Jean takes on more of the work at the print shop.",
+   "side": "paternal",
+   "kind": "death",
+   "slug": "etienne-lafont"
+  },
+  {
+   "year": 1934,
+   "date": "1934",
+   "approx": false,
+   "title": "Marie Roche is born in Villeurbanne",
+   "text": "The only daughter of Émile and Rose.",
+   "side": "paternal",
+   "kind": "birth",
+   "slug": "marie-roche"
+  },
+  {
+   "year": 1935,
+   "date": "1935",
+   "approx": false,
+   "title": "Jean Lafont opens his own print shop",
+   "text": "Cards, notices and posters, from a ground-floor shop in the Croix-Rousse.",
+   "side": "paternal",
+   "kind": "work",
+   "slug": "jean-lafont"
+  },
+  {
+   "year": 1936,
+   "date": "1936",
+   "approx": false,
+   "title": "Thomas Brennan is born in Boston",
+   "text": "The second of Michael and Nora's three children.",
+   "side": "maternal",
+   "kind": "birth",
+   "slug": "thomas-brennan"
+  },
+  {
+   "year": 1939,
+   "date": "1939",
+   "approx": false,
+   "title": "Margaret Walsh is born in Boston",
+   "text": "In Dorchester, the daughter of a streetcar conductor.",
+   "side": "maternal",
+   "kind": "birth",
+   "slug": "margaret-walsh"
+  },
+  {
+   "year": 1940,
+   "date": "1940",
+   "approx": false,
+   "title": "The Brennans are counted in the census",
+   "text": "Michael is a longshoreman; the family rents a flat in South Boston.",
+   "side": "maternal",
+   "kind": "work",
+   "slug": "michael-brennan"
+  },
+  {
+   "year": 1951,
+   "date": "1951-11",
+   "approx": false,
+   "title": "Henri Lafont begins his military service",
+   "text": "He is posted to Sathonay-Camp, north of Lyon, for a year.",
+   "side": "paternal",
+   "kind": "war",
+   "slug": "henri-lafont"
+  },
+  {
+   "year": 1956,
+   "date": "1956-07-07",
+   "approx": false,
+   "title": "Henri Lafont marries Marie Roche in Villeurbanne",
+   "text": "They make their home in Lyon, a few streets from the shop.",
+   "side": "paternal",
+   "kind": "marriage",
+   "slug": "henri-lafont"
+  },
+  {
+   "year": 1960,
+   "date": "1960",
+   "approx": false,
+   "title": "Émile Roche dies in Villeurbanne",
+   "text": "",
+   "side": "paternal",
+   "kind": "death",
+   "slug": "emile-roche"
+  },
+  {
+   "year": 1961,
+   "date": "1961-09-23",
+   "approx": false,
+   "title": "Thomas Brennan marries Margaret Walsh in Boston",
+   "text": "",
+   "side": "maternal",
+   "kind": "marriage",
+   "slug": "thomas-brennan"
+  },
+  {
+   "year": 1965,
+   "date": "1965",
+   "approx": false,
+   "title": "Paul Lafont is born in Lyon",
+   "text": "",
+   "side": "paternal",
+   "kind": "birth",
+   "slug": ""
+  },
+  {
+   "year": 1966,
+   "date": "1966",
+   "approx": false,
+   "title": "Thomas and Margaret Brennan move to Quincy",
+   "text": "They buy a two-family house and rent out the upstairs.",
+   "side": "maternal",
+   "kind": "move",
+   "slug": "thomas-brennan"
+  },
+  {
+   "year": 1968,
+   "date": "1968",
+   "approx": false,
+   "title": "Anne Brennan is born in Boston",
+   "text": "",
+   "side": "maternal",
+   "kind": "birth",
+   "slug": ""
+  },
+  {
+   "year": 1968,
+   "date": "1968",
+   "approx": false,
+   "title": "Michael Brennan dies in Boston",
+   "text": "",
+   "side": "maternal",
+   "kind": "death",
+   "slug": "michael-brennan"
+  },
+  {
+   "year": 1971,
+   "date": "1971",
+   "approx": false,
+   "title": "Jean Lafont dies in Lyon",
+   "text": "Henri has run the shop for some years already.",
+   "side": "paternal",
+   "kind": "death",
+   "slug": "jean-lafont"
+  },
+  {
+   "year": 1988,
+   "date": "1988",
+   "approx": false,
+   "title": "Louise Berger dies in Lyon",
+   "text": "",
+   "side": "paternal",
+   "kind": "death",
+   "slug": "louise-berger"
+  },
+  {
+   "year": 1990,
+   "date": "1990",
+   "approx": false,
+   "title": "Nora Keane dies in Boston",
+   "text": "",
+   "side": "maternal",
+   "kind": "death",
+   "slug": "nora-keane"
+  },
+  {
+   "year": 1998,
+   "date": "1998",
+   "approx": false,
+   "title": "Sam Lafont is born in Boston",
+   "text": "",
+   "side": "self",
+   "kind": "birth",
+   "slug": ""
+  },
+  {
+   "year": 2004,
+   "date": "2004-06-04",
+   "approx": false,
+   "title": "Henri Lafont dies in Lyon",
+   "text": "The print shop closes the following year.",
+   "side": "paternal",
+   "kind": "death",
+   "slug": "henri-lafont"
+  },
+  {
+   "year": 2011,
+   "date": "2011",
+   "approx": false,
+   "title": "Thomas Brennan dies in Quincy",
+   "text": "",
+   "side": "maternal",
+   "kind": "death",
+   "slug": "thomas-brennan"
+  },
+  {
+   "year": 2015,
+   "date": "2015",
+   "approx": false,
+   "title": "Marie Roche dies in Lyon",
+   "text": "",
+   "side": "paternal",
+   "kind": "death",
+   "slug": "marie-roche"
+  },
+  {
+   "year": 2019,
+   "date": "2019",
+   "approx": false,
+   "title": "Margaret Walsh dies in Quincy",
+   "text": "",
+   "side": "maternal",
+   "kind": "death",
+   "slug": "margaret-walsh"
+  }
+ ]
+}
