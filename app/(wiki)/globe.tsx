@@ -350,9 +350,20 @@ export function Globe({
   useEffect(() => {
     if (still || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let raf = 0
-    const t0 = performance.now()
+    // The sway's own clock only runs while it moves, so stopping under the pointer and starting again pick up from
+    // the same spot; the speed eases down to a stop and back up over about a second instead of jumping.
+    let phase = 0
+    let speed = 1
+    let last = performance.now()
     const tick = (t: number) => {
-      if (!touched.current && !drag.current && !paused.current) setRot({ lon: start.lon + (Math.sin((t - t0) / 9000) * 14) / zoom, lat: start.lat })
+      const dt = Math.min(t - last, 100)
+      last = t
+      const free = !touched.current && !drag.current
+      speed += ((free && !paused.current ? 1 : 0) - speed) * Math.min(1, dt / 350)
+      if (free && speed > 0.001) {
+        phase += dt * speed
+        setRot({ lon: start.lon + (Math.sin(phase / 9000) * 14) / zoom, lat: start.lat })
+      }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
